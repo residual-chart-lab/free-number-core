@@ -1,5 +1,30 @@
 # Free Numbers
 
+**Two states give the same value. Which operations preserve that equality, and which reveal a difference?**
+
+Take two pairs of quaternion units, `i | i` and `j | j`. The bar marks a gap where you can insert a probe before multiplying.
+
+| What you do | First pair | Second pair |
+|---|---|---|
+| Multiply directly | $i^2=-1$ | $j^2=-1$ |
+| Insert $k$ | $iki=k$ | $jkj=k$ |
+| Insert $i$ | $iii=-i$ | $jij=+i$ |
+
+The $k$ probe leaves the two states indistinguishable. Turn the probe toward $i$ and their responses begin to separate. At $i$ they point in opposite directions.
+
+One probe distinguishes this pair. Which probes distinguish **every** pair of distinct tensors of a given length? Each response is linear in the unknown tensor. A set of probes distinguishes all such states exactly when its response matrix has full column rank. How few probes suffice? How accurately can they recover the tensor when the readings contain noise? [Reconstruction from imaginary probes](research/proof-gift-2026-11-06-v0.1/proofs/04_IMAGINARY_GAPS_EN.md)
+
+<details>
+<summary>日本語で読む</summary>
+
+**二つの状態が同じ値を返す。その等しさは、どんな操作まで保たれるか。**
+
+上の表の `i | i` と `j | j` は、どちらもそのまま掛ければ $-1$ になる。縦棒のすき間に $k$ を挟んでも、答えはどちらも $k$。ところが $i$ を挟むと、一方は $-i$、もう一方は $+i$ になる。どの向きから調べるかで、同じ値の奥に残っていた違いが見える。
+
+この二つは一回で見分けられた。では、同じ長さの**どんな二つの異なるテンソル**も見分けるには、何回、どの向きから調べればいいか。応答はテンソルについて線形なので、選んだプローブの応答行列を作り、すべての観測をすり抜ける差が残るか計算できる。さらに、観測値が少し揺れても見分けやすい向きはどれか、と問える。
+
+</details>
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21328470.svg)](https://doi.org/10.5281/zenodo.21328470)
 
 **Frozen release:** Core v1.0.0  
