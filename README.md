@@ -38,6 +38,15 @@ One probe distinguishes this pair. Which probes distinguish **every** pair of di
 
 Free Numbers Core v1.0.0 is a quaternionic exact-response framework for finite boundary words. It studies information that is lost under ordinary quaternionic compression but remains recoverable through canonical probe insertion.
 
+## December 26 research notes · HARIGANE 01
+
+Can two histories agree under every continuation of a given test, yet yield
+different cycles when we change how we read them? [HARIGANE 01](research/harigane-2026-12-26/)
+gives a finite example, three proofs and reproducible checks. These unreviewed
+notes extend the research program without changing the frozen Core.
+
+[日本語で読む · 自由数研究ノート03・04](research/harigane-2026-12-26/README.md#日本語)
+
 ## November 6 proof gift — companion research v0.1
 
 Another gift alongside the unchanged Core: **16 written claims plus two supplements**,
