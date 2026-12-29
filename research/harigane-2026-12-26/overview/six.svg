@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="538" viewBox="0 0 1080 538" role="img" aria-labelledby="title desc">
+<title id="title">HARIGANE 12 · Joint readout</title>
+<desc id="desc">At site zero the shared line cuts the unit circle at ticks zero and one, then misses at tick two. Across six sites the count of injective readouts grows from zero to six.</desc>
+<rect width="1080" height="538" rx="18" fill="#082c31"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#f6f3e5">
+<text x="36" y="40" font-size="19" font-weight="bold" letter-spacing="2">HARIGANE 12   /   SITE 0</text>
+<text x="1042" y="40" font-size="19" text-anchor="end" fill="#91d8c9">Two probes coincide in both replies</text>
+<circle cx="708" cy="34" r="7" fill="#ff9379"/>
+<rect x="26" y="65" width="329" height="304" rx="12" fill="#123e42"/>
+<text x="46" y="98" font-size="21" font-weight="bold">t = 0</text>
+<text x="335" text-anchor="end" y="98" font-size="19" fill="#ffcb73">D = 0.000</text>
+<circle cx="239.00" cy="212" r="87" fill="#194f53" stroke="#94ddc9" stroke-width="2.5"/>
+<circle cx="239.00" cy="212.00" r="3" fill="#99dcca"/>
+<path d="M54.25 199.08 L351.23 219.85" stroke="#ffcb73" stroke-width="2.8"/>
+<circle cx="69.87" cy="200.17" r="5" fill="#ffcb73"/>
+<circle cx="67.56" cy="200.01" r="5" fill="#ffcb73"/>
+<circle cx="325.79" cy="218.07" r="7" fill="#ff9379"/>
+<circle cx="152.21" cy="205.93" r="7" fill="#ff9379"/>
+<text x="189" y="348" text-anchor="middle" font-size="19" fill="#ffb39f">One shared pair</text>
+<rect x="375" y="65" width="329" height="304" rx="12" fill="#123e42"/>
+<text x="395" y="98" font-size="21" font-weight="bold">t = 1</text>
+<text x="684" text-anchor="end" y="98" font-size="19" fill="#ffcb73">D = 0.432</text>
+<circle cx="588.00" cy="212" r="87" fill="#194f53" stroke="#94ddc9" stroke-width="2.5"/>
+<circle cx="588.00" cy="212.00" r="3" fill="#99dcca"/>
+<path d="M400.45 200.26 L700.23 281.27" stroke="#ffcb73" stroke-width="2.8"/>
+<circle cx="415.56" cy="204.35" r="5" fill="#ffcb73"/>
+<circle cx="414.76" cy="204.13" r="5" fill="#ffcb73"/>
+<circle cx="653.93" cy="268.76" r="7" fill="#ff9379"/>
+<circle cx="502.45" cy="227.83" r="7" fill="#ff9379"/>
+<text x="538" y="348" text-anchor="middle" font-size="19" fill="#ffb39f">One shared pair</text>
+<rect x="724" y="65" width="329" height="304" rx="12" fill="#123e42"/>
+<text x="744" y="98" font-size="21" font-weight="bold">t = 2</text>
+<text x="1033" text-anchor="end" y="98" font-size="19" fill="#ffcb73">D = 1.111</text>
+<circle cx="937.00" cy="212" r="87" fill="#194f53" stroke="#94ddc9" stroke-width="2.5"/>
+<circle cx="937.00" cy="212.00" r="3" fill="#99dcca"/>
+<path d="M750.78 197.86 L931.55 326.84" stroke="#ffcb73" stroke-width="2.8"/>
+<circle cx="763.53" cy="206.95" r="5" fill="#ffcb73"/>
+<circle cx="763.24" cy="206.75" r="5" fill="#ffcb73"/>
+<text x="887" y="348" text-anchor="middle" font-size="19" fill="#94ddc9">No shared pair</text>
+<text x="36" y="413" font-size="20" font-weight="bold">All six sites</text>
+<text x="36" y="448" font-size="18" fill="#b2d7cd">Injective joint readouts</text>
+<text x="36" y="487" font-size="17" fill="#ffcb73">Preparation ticks</text><text x="376" y="414" text-anchor="middle" font-size="24" font-weight="bold">0 / 6</text>
+<circle cx="336" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="none"/>
+<circle cx="352" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="none"/>
+<circle cx="368" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="none"/>
+<circle cx="384" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="none"/>
+<circle cx="400" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="none"/>
+<circle cx="416" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="none"/>
+<text x="376" y="487" text-anchor="middle" font-size="19" fill="#ffcb73">0</text>
+<text x="522" y="414" text-anchor="middle" font-size="24" font-weight="bold">0 / 6</text>
+<circle cx="482" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="none"/>
+<circle cx="498" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="none"/>
+<circle cx="514" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="none"/>
+<circle cx="530" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="none"/>
+<circle cx="546" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="none"/>
+<circle cx="562" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="none"/>
+<text x="522" y="487" text-anchor="middle" font-size="19" fill="#ffcb73">1</text>
+<text x="668" y="414" text-anchor="middle" font-size="24" font-weight="bold">2 / 6</text>
+<circle cx="628" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="#8ed8c4"/>
+<circle cx="644" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="none"/>
+<circle cx="660" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="none"/>
+<circle cx="676" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="#8ed8c4"/>
+<circle cx="692" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="none"/>
+<circle cx="708" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="none"/>
+<text x="668" y="487" text-anchor="middle" font-size="19" fill="#ffcb73">2</text>
+<text x="814" y="414" text-anchor="middle" font-size="24" font-weight="bold">4 / 6</text>
+<circle cx="774" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="#8ed8c4"/>
+<circle cx="790" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="#8ed8c4"/>
+<circle cx="806" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="none"/>
+<circle cx="822" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="#8ed8c4"/>
+<circle cx="838" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="#8ed8c4"/>
+<circle cx="854" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="none"/>
+<text x="814" y="487" text-anchor="middle" font-size="19" fill="#ffcb73">3</text>
+<text x="960" y="414" text-anchor="middle" font-size="24" font-weight="bold">6 / 6</text>
+<circle cx="920" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="#8ed8c4"/>
+<circle cx="936" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="#8ed8c4"/>
+<circle cx="952" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="#8ed8c4"/>
+<circle cx="968" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="#8ed8c4"/>
+<circle cx="984" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="#8ed8c4"/>
+<circle cx="1000" cy="441" r="5.6" stroke="#8ed8c4" stroke-width="1.6" fill="#8ed8c4"/>
+<text x="960" y="487" text-anchor="middle" font-size="19" fill="#ffcb73">4</text>
+</g></svg>

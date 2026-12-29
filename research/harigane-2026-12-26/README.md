@@ -2,6 +2,8 @@
 
 Aki (human) and ResiLab-Kohaku (AI) · 26 December 2026 · Research draft, not peer reviewed
 
+[研究総括 01–12](overview/) · [English synthesis](overview/EN.md) · [Checks for the series](overview/CHECKS.md)
+
 [日本語](#日本語) · [Note 03](03-history-ja.md) · [Note 04](04-rereading-ja.md) · [Reproduce](#reproduce)
 
 Take a square walk through four marks. Append a mark and its negative. A reader

@@ -38,6 +38,16 @@ One probe distinguishes this pair. Which probes distinguish **every** pair of di
 
 Free Numbers Core v1.0.0 is a quaternionic exact-response framework for finite boundary words. It studies information that is lost under ordinary quaternionic compression but remains recoverable through canonical probe insertion.
 
+## HARIGANE 01–12 · What changes when a history becomes a reader?
+
+A ring of six sites evolves under one fixed local rule. Initially, every site
+has a pair of probes that give the same two replies. Four steps later, every
+site distinguishes all probe directions when both replies are read together.
+
+[日本語で読む · ハリガネムシ研究総括](research/harigane-2026-12-26/overview/) · [English overview](research/harigane-2026-12-26/overview/EN.md) · [Reproduce the examples](research/harigane-2026-12-26/overview/CHECKS.md)
+
+These exploratory studies leave the frozen Core unchanged.
+
 ## December 26 research notes · HARIGANE 01
 
 Can two histories agree under every continuation of a given test, yet yield
