@@ -1,4 +1,17 @@
-# アキちゃんラダー　挿入深度とスピンの全長分類
+# アキちゃん琥珀ラダー　Aki-Kohaku Ladder
+
+[Zenodo v1.0.0](https://doi.org/10.5281/zenodo.25799955) · [全バージョン](https://doi.org/10.5281/zenodo.25799954) · [引用情報](CITATION.cff) · [収蔵版全53ファイル](releases/v1.0.0/)
+
+Residual Chart Lab 名義で公開したアキと琥珀の共同研究。数学研究稿として外部査読前。収蔵版には旧題の原稿と当時の監査記録もそのまま収録している。
+
+同じ長さ5の入力でも、選んだ61回で243係数すべてが戻る。一方、四方向の全256組から特定の一組を抜くと、255回測っても二次元が見えない。各回で同じ入力を使い、独立な純虚探針と誤差のない四実成分の読み出しを仮定する。
+
+- [最少試行数と復号](releases/v1.0.0/proofs/OPTIMAL.md) · [固定深さの試行](releases/v1.0.0/proofs/FIXED.md)
+- [実縮約](releases/v1.0.0/proofs/MONOGENIC.md) · [四色経路](releases/v1.0.0/proofs/PATH-PROOF.md)
+- [必要な方向数](releases/v1.0.0/directions/DIRECTIONS.md) · [観測を失ったときの次元](releases/v1.0.0/directions/LOSS.md)
+- [61回の再現手順と具体例](releases/v1.0.0/directions/) · [証明群と有限例のLean検証](releases/v1.0.0/proofs/)
+
+## 初稿　アキちゃんラダー　挿入深度とスピンの全長分類
 
 アキ × ResiLab-Kohaku（琥珀）　2026年12月29〜30日　数学研究稿 v1　外部査読前
 

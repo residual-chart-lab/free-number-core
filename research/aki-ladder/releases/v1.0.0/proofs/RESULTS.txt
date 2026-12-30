@@ -1,0 +1,31 @@
+Aki Ladder / audit 02
+python -IB verify_bundle.py --baseline --lean
+Extract from n=6 of the path check through the final exit (exit code 0).
+The runner prints only the last stdout line for each individual Python test.
+The first five path rows and initial package file counts are omitted.
+PASS n = 6 layers [4, 52, 212, 308, 140, 13]
+Length 1..6: independent dimensions and spin counts match v1
+Running check_monogenic.py 6
+PASS 36 component pairs and 16 decoder basis inputs
+Running empty_check.py
+n, supports, gain-four supports: 6 32 12
+Running check_trials.py
+PASS
+Running optimal.py
+length 5 trials 61 reconstructed {'iikii': Fraction(1, 1), 'iikjj': Fraction(-1, 1), 'jjkii': Fraction(-1, 1), 'jjkjj': Fraction(1, 1)}
+Running verify.py
+PASS 255 supports, 44200 formula cells
+Running signs.py
+length 5, gaps 1 and 4 at i,i: [0, 0, 0, 4] in (1,i,j,k)
+Running jump.py --test
+PASS: basis through n=7 and 409 real quaternion examples through n=5
+Running rank_audit.py 6
+n = 6 exact = through [4, 56, 268, 576, 716, 729] support gaps (I, full, K) [((2,), 4, 0), ((3,), 4, 0), ((1, 3), 12, 8), ((2, 3), 12, 12), ((4,), 4, 0), ((1, 4), 12, 8), ((2, 4), 28, 24), ((1, 2, 4), 36, 32), ((3, 4), 12, 12), ((1, 3, 4), 36, 36), ((2, 3, 4), 36, 32), ((2, 5), 12, 8), ((3, 5), 12, 8), ((1, 3, 5), 36, 32), ((2, 3, 5), 36, 36), ((2, 4, 5), 36, 32)]
+Running economy.py 6
+n = 6 trials by layer [1, 13, 53, 77, 35, 5] rank before/after top 716 729
+Lean (version 4.31.0, x86_64-w64-windows-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
+'AkiLadder.parity' does not depend on any axioms
+'AkiLadder.seven' does not depend on any axioms
+'AkiAxes.sevenFail' depends on axioms: [sevenFail._native.native_decide.ax_1_1]
+'AkiAxes.eightPass' depends on axioms: [eightPass._native.native_decide.ax_1_1]
+PASS baseline=True lean=True

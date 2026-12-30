@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "Aki-Kohaku Ladder: Probe Depth and Exact Reconstruction of Quaternionic Tensors"
+message: "Please cite this independent research release."
+authors:
+  - name: "Residual Chart Lab"
+version: "1.0.0"
+type: software
+license: MIT
+repository-code: "https://github.com/residual-chart-lab/free-number-core"

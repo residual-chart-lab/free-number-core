@@ -38,7 +38,11 @@ One probe distinguishes this pair. Which probes distinguish **every** pair of di
 
 Free Numbers Core v1.0.0 is a quaternionic exact-response framework for finite boundary words. It studies information that is lost under ordinary quaternionic compression but remains recoverable through canonical probe insertion.
 
-## Aki Ladder · Which gaps first reveal a difference?
+## Aki-Kohaku Ladder · Which gaps first reveal a difference?
+
+[Version 1.0.0 on Zenodo](https://doi.org/10.5281/zenodo.25799955) · [All versions](https://doi.org/10.5281/zenodo.25799954) · [Archived source and proofs](research/aki-ladder/releases/v1.0.0/) · [Citation](research/aki-ladder/CITATION.cff)
+
+With independent pure probes and exact four-component readings, 61 trials recover all 243 coefficients at length five. A different grid of 255 trials misses two dimensions when one aligned tuple is omitted. See the [optimal schedule](research/aki-ladder/releases/v1.0.0/proofs/OPTIMAL.md) and [direction requirements](research/aki-ladder/releases/v1.0.0/directions/DIRECTIONS.md).
 
 At length four, three of the six spin-2 copies first appear with one probe
 and three with two. At length five the split is 4, 9 and 2 across three depths.
@@ -46,7 +50,7 @@ This research draft addresses [Note 11 §6](notes/11-spin-depth-filtration.md)
 for every finite length and identifies the contribution of each set of gaps.
 Independent review and reproduction are welcome. The frozen Core is unchanged.
 
-[アキちゃんラダー · 日本語の案内と検算](research/aki-ladder/) · [Proof in Japanese (PDF)](research/aki-ladder/Aki-Ladder.pdf) · [Theorem and proof in English](research/aki-ladder/THEOREM.md) · [Second proof](research/aki-ladder/DUAL.md)
+[アキちゃん琥珀ラダー · 日本語の案内と検算](research/aki-ladder/) · [Proof in Japanese (PDF)](research/aki-ladder/Aki-Ladder.pdf) · [Theorem and proof in English](research/aki-ladder/THEOREM.md) · [Second proof](research/aki-ladder/DUAL.md)
 
 ## HARIGANE 01–12 · What changes when a history becomes a reader?
 

@@ -1,0 +1,261 @@
+{
+  "length_three": {
+    "det": -1073741824,
+    "seven": [
+      "ii",
+      "ij",
+      "ik",
+      "ji",
+      "kj",
+      "sk",
+      "js"
+    ],
+    "basis_decoded": 27,
+    "axis_seven_survivors_initial_then_1_2_3_0": [
+      11440,
+      4096,
+      1664,
+      864,
+      0
+    ],
+    "axis_eight": [
+      "ii",
+      "ij",
+      "ik",
+      "ji",
+      "jj",
+      "jk",
+      "ki",
+      "kk"
+    ]
+  },
+  "tested": [
+    {
+      "n": 1,
+      "exact": [
+        {
+          "depth": 0,
+          "trials": 1,
+          "rank": 3
+        }
+      ],
+      "dense_recovered": 3
+    },
+    {
+      "n": 2,
+      "exact": [
+        {
+          "depth": 0,
+          "trials": 1,
+          "rank": 4
+        },
+        {
+          "depth": 1,
+          "trials": 3,
+          "rank": 9
+        }
+      ],
+      "dense_recovered": 9
+    },
+    {
+      "n": 3,
+      "exact": [
+        {
+          "depth": 0,
+          "trials": 1,
+          "rank": 4
+        },
+        {
+          "depth": 1,
+          "trials": 5,
+          "rank": 20
+        },
+        {
+          "depth": 2,
+          "trials": 7,
+          "rank": 27
+        }
+      ],
+      "dense_recovered": 27
+    },
+    {
+      "n": 4,
+      "exact": [
+        {
+          "depth": 0,
+          "trials": 1,
+          "rank": 4
+        },
+        {
+          "depth": 1,
+          "trials": 8,
+          "rank": 32
+        },
+        {
+          "depth": 2,
+          "trials": 18,
+          "rank": 72
+        },
+        {
+          "depth": 3,
+          "trials": 21,
+          "rank": 81
+        }
+      ],
+      "dense_recovered": 81
+    },
+    {
+      "n": 5,
+      "exact": [
+        {
+          "depth": 0,
+          "trials": 1,
+          "rank": 4
+        },
+        {
+          "depth": 1,
+          "trials": 11,
+          "rank": 44
+        },
+        {
+          "depth": 2,
+          "trials": 38,
+          "rank": 152
+        },
+        {
+          "depth": 3,
+          "trials": 58,
+          "rank": 232
+        },
+        {
+          "depth": 4,
+          "trials": 61,
+          "rank": 243
+        }
+      ],
+      "dense_recovered": 243
+    },
+    {
+      "n": 6,
+      "exact": [
+        {
+          "depth": 0,
+          "trials": 1,
+          "rank": 4
+        },
+        {
+          "depth": 1,
+          "trials": 14,
+          "rank": 56
+        },
+        {
+          "depth": 2,
+          "trials": 67,
+          "rank": 268
+        },
+        {
+          "depth": 3,
+          "trials": 144,
+          "rank": 576
+        },
+        {
+          "depth": 4,
+          "trials": 179,
+          "rank": 716
+        },
+        {
+          "depth": 5,
+          "trials": 183,
+          "rank": 729
+        }
+      ],
+      "dense_recovered": 729
+    }
+  ],
+  "formula": [
+    {
+      "n": 1,
+      "through_penultimate": 0,
+      "extra_if_lower_known": 1,
+      "staged": 1,
+      "full": 1
+    },
+    {
+      "n": 2,
+      "through_penultimate": 1,
+      "extra_if_lower_known": 2,
+      "staged": 3,
+      "full": 3
+    },
+    {
+      "n": 3,
+      "through_penultimate": 5,
+      "extra_if_lower_known": 3,
+      "staged": 8,
+      "full": 7
+    },
+    {
+      "n": 4,
+      "through_penultimate": 18,
+      "extra_if_lower_known": 3,
+      "staged": 21,
+      "full": 21
+    },
+    {
+      "n": 5,
+      "through_penultimate": 58,
+      "extra_if_lower_known": 4,
+      "staged": 62,
+      "full": 61
+    },
+    {
+      "n": 6,
+      "through_penultimate": 179,
+      "extra_if_lower_known": 5,
+      "staged": 184,
+      "full": 183
+    },
+    {
+      "n": 7,
+      "through_penultimate": 543,
+      "extra_if_lower_known": 5,
+      "staged": 548,
+      "full": 547
+    },
+    {
+      "n": 8,
+      "through_penultimate": 1636,
+      "extra_if_lower_known": 6,
+      "staged": 1642,
+      "full": 1641
+    },
+    {
+      "n": 9,
+      "through_penultimate": 4916,
+      "extra_if_lower_known": 7,
+      "staged": 4923,
+      "full": 4921
+    },
+    {
+      "n": 10,
+      "through_penultimate": 14757,
+      "extra_if_lower_known": 7,
+      "staged": 14764,
+      "full": 14763
+    },
+    {
+      "n": 11,
+      "through_penultimate": 44281,
+      "extra_if_lower_known": 8,
+      "staged": 44289,
+      "full": 44287
+    },
+    {
+      "n": 12,
+      "through_penultimate": 132854,
+      "extra_if_lower_known": 9,
+      "staged": 132863,
+      "full": 132861
+    }
+  ]
+}

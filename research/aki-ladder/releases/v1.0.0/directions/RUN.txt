@@ -1,0 +1,27 @@
+Python 3.14.3
+
+python -B verify61.py
+244 x 243. Minor = -2^593. All 243 coefficients recovered for both inputs.
+Only iiii sees these inputs: [32, 0, 0, 0] [0, 0, 16, 0] [0, 0, 0, 16]
+Ranks after one trial is removed: {'239': 32, '240': 29}
+Recalculated and matched both supplied files.
+
+python -B check_loss.py
+n=1 rank=3 trials=1 active=1 loss:count for 1 and 2 erasures {3: 1} {}
+n=2 rank=9 trials=3 active=3 loss:count for 1 and 2 erasures {2: 3} {5: 3}
+n=3 rank=27 trials=7 active=5 loss:count for 1 and 2 erasures {3: 5, 4: 2} {7: 20, 8: 1}
+n=4 rank=81 trials=21 active=15 loss:count for 1 and 2 erasures {2: 15, 4: 6} {5: 75, 6: 120, 8: 15}
+n=5 rank=243 trials=61 active=29 loss:count for 1 and 2 erasures {3: 29, 4: 32} {7: 1334, 8: 496}
+n=6 rank=729 trials=183 active=87 loss:count for 1 and 2 erasures {2: 87, 4: 96} {5: 2523, 6: 9570, 8: 4560}
+
+python -B check_grid.py
+gap 1, replace s by i,j,k,s: [23, 25, 26, 27]
+gap 2, replace s by i,j,k,s: [24, 26, 25, 27]
+n=2 grid=['ijk']: rank:count {7: 3}
+n=3 grid=['ijk', 'ijk']: rank:count {25: 3, 27: 6}
+n=3 grid=['ijk', 'isd']: rank:count {25: 1, 27: 8}
+n=4 grid=['ijk', 'ijk', 'ijk']: rank:count {79: 3, 81: 24}
+n=4 grid=['ijk', 'isd', 'ijk']: rank:count {79: 1, 81: 26}
+n=5 grid=['ijk', 'ijk', 'ijk', 'ijk']: rank:count {241: 3, 243: 78}
+n=5 grid=['ijk', 'isd', 'ijk', 'ijk']: rank:count {241: 1, 243: 80}
+jijj on W, X, Y: [[0, 0, -40, 40], [0, 0, 0, 0], [0, 0, 0, 0]]. Rank of the 255 trials: 241.
