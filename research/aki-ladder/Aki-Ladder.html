@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アキちゃんラダー ｜ 挿入深度とスピンの全長分類</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122c3a;--teal:#00685f;--ice:#e9f5f1;--amber:#af481e;--line:#c8d6d6;--gray:#49636b}
+body{margin:0;color:var(--ink);background:#e1e8e9;font:15px/1.82 "Noto Sans JP","Yu Gothic",sans-serif;font-feature-settings:"palt" 1;font-kerning:normal;overflow-wrap:anywhere}
+nav{padding:12px 5vw;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:#fff;flex-wrap:wrap;font-size:14px}
+a{color:var(--teal);text-underline-offset:3px}nav a{color:white;font-weight:600;margin-right:14px}
+.sheet,#lab{max-width:794px;margin:24px auto;background:#fff;padding:42px 56px;box-shadow:0 3px 19px #20344211}
+.sheet{display:flex;flex-direction:column;min-height:1115px}
+header,footer,.tag{font:600 12px/1.6 "Noto Sans JP",sans-serif;letter-spacing:.09em;color:var(--teal)}
+header,footer{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+header{border-bottom:1px solid var(--teal);padding-bottom:10px;margin-bottom:20px}
+footer{border-top:1px solid var(--line);padding-top:12px;margin-top:auto;color:var(--gray)}
+h1,h2,h3,p,ul{margin:0}
+h1,h2{font-family:"Noto Serif JP","Yu Mincho",serif;letter-spacing:.01em;font-weight:750;line-height:1.43}
+h1{font-size:39px;margin:6px 0 7px}h2{font-size:27px;margin:3px 0 14px}
+h3{font-size:17px;font-weight:700;line-height:1.6;margin:14px 0 6px;color:var(--teal)}
+p{margin-bottom:9px}strong{font-weight:720}small,.small{font-size:13.3px;color:var(--gray);line-height:1.74}
+.lead{font:600 19px/1.7 "Noto Serif JP","Yu Mincho",serif;margin-bottom:15px}
+.tag b{color:var(--amber)}.tag{margin-bottom:2px}section>div:last-of-type{margin-bottom:14px}
+.box,.call,.eq{margin:5px 0 13px;padding:12px 17px;background:var(--ice);border-left:3px solid var(--teal)}
+.box p:last-child,.call p:last-child{margin-bottom:0}
+.call{background:#fff4e9;border-color:var(--amber)}
+.eq,.math,code{font:18px/1.55 Cambria,"Times New Roman","Noto Serif JP",serif;font-variant-numeric:lining-nums}
+.eq{text-align:center;letter-spacing:.008em;border:none;padding:10px 5px}
+.eq b{color:var(--teal)}.plain{background:transparent;margin:0 0 8px;padding:0}
+sub,sup{font-size:.7em;line-height:0}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;width:100%;text-align:right;margin:4px 0 10px}
+th,td{padding:5px 9px;border-bottom:1px solid var(--line)}
+thead th{background:var(--ink);color:white;font-weight:600}
+tbody th{color:var(--teal);font-weight:600}td:first-child,th:first-child{text-align:left}
+.accent,.hit{background:var(--ice);color:var(--teal);font-weight:700}
+em{color:var(--amber);font-weight:700;font-style:normal}.mono{font-family:Consolas,monospace}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.draw{display:flex;gap:8px;justify-content:center;align-items:center;font-weight:700;margin-bottom:6px}
+.draw span{border-radius:50%;background:#fff;border:1px solid var(--teal);height:29px;width:29px;text-align:center;line-height:27px}
+.draw i{width:25px;height:3px;background:var(--teal)}.draw i.sep{background:transparent;border-top:1px dashed var(--amber)}
+.k{display:inline-flex;flex-direction:column;vertical-align:middle;line-height:1.07;text-align:center;font-size:.86em;margin:0 2px;position:relative;padding:0 13px}
+.k:before,.k:after{position:absolute;top:-.045em;font-size:2.05em;font-family:Cambria;font-weight:300}
+.k:before{content:'(';left:-2px}.k:after{content:')';right:-2px}
+.pad{padding-bottom:10px}
+#lab{border-top:6px solid var(--teal);max-width:1020px}
+button,select{font:inherit;cursor:pointer;background:white;border:1px solid #90afa9;color:var(--ink);padding:6px 12px;border-radius:5px}
+button:hover,select:hover{border-color:var(--teal);background:#e1f3ec}
+button[aria-pressed=true]{background:var(--teal);color:white}
+.controls,#gaps{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+#gaps button{min-width:40px}#wave{margin-bottom:12px;line-height:1.75}
+.scroll{overflow:auto;max-height:470px}
+#tab{width:100%;white-space:nowrap;margin:0}
+#tab tbody tr{cursor:pointer}
+#tab tbody tr:hover{background:#eaf6f6}
+#tab tr th{position:sticky;left:0;background:#f3f7f6;z-index:1}
+#tab thead th{color:white;background:var(--ink);top:0;z-index:2}#tab thead th:first-child{z-index:3}
+#tab td{font-family:Consolas,monospace}#tab .sel th,#tab .sel{background:#fce6d3;color:#943b14}
+#tab button{padding:1px 6px;font-size:13px}
+@media screen and (max-width:810px){body{font-size:15px}.sheet,#lab{margin:10px auto;padding:25px 5vw;min-height:0}h1{font-size:31px}h2{font-size:23px}header,footer{font-size:11px}footer{margin-top:20px}th,td{padding:4px}table{font-size:12.6px}.eq,.math{font-size:16px}.grid{grid-template-columns:1fr;gap:0}.draw i{width:19px}.eq{line-height:1.9}}
+@page{size:A4;margin:0}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}nav,#lab{display:none}.sheet{max-width:none;margin:0 auto;width:210mm;height:296.5mm;min-height:0;box-shadow:none;break-after:page}.sheet:last-of-type{break-after:auto}.sheet>*{flex-shrink:0}a{color:var(--ink);text-decoration:none}}
+</style>
+<nav><b>RESILAB　/　FREE NUMBERS</b><div><a href="#lab">配置を試す</a><a href="#proof">証明を読む</a><a href="#example">手計算の例</a></div></nav>
+<section class="sheet" id="top">
+<header><span>RESILAB　 /　 FREE NUMBERS</span><span>研究ノート　 2026.12.29–30</span></header>
+<div class="tag">AKI LADDER　<b>01</b>　/　結果</div>
+<h1>アキちゃんラダー</h1>
+<p class="lead">四元数の積に隠れた差は、どの隙間を開けると現れるか。</p>
+<p>たとえば長さ 4 のテンソルには、回転に対して同じ振る舞いをするスピン 2 の成分が 6 個ある。一箇所への挿入を全配置で調べると 3 個、二箇所への挿入でさらに 3 個が現れる。この <strong>3 ＋ 3</strong> の内訳を任意の長さとスピンで求めるのが、自由数 Note 11 §6 の問いだった。</p>
+<div class="box"><strong>全長での答え</strong><p>長さ n の各段は、初めて応答を出す隙間の集合 I ごとに直和に分かれる。各部分のスピン構成は I でつながる列の長さから決まる。さらに全配置を合算すると、深さ d で初めて現れるスピン s の個数 M(n, d, s) は 5 頁の有限和になる。</p></div>
+<h3>一段先の例　長さ 5</h3>
+<p>行は初めて応答が現れる深さ、列はスピン。各マスはコピー数を表す。右端は各個数に次元 2s ＋ 1 を掛けた総和。深さ 0 は通常の積で読める部分。</p>
+<table><thead><tr><th>深さ d</th><th>s = 0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>次元</th></tr></thead>
+<tbody><tr><th>0</th><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>4</td></tr>
+<tr><th>1</th><td>2</td><td>6</td><td class="hit">4</td><td>0</td><td>0</td><td>0</td><td>40</td></tr>
+<tr><th>2</th><td>3</td><td>6</td><td class="hit">9</td><td>6</td><td>0</td><td>0</td><td>108</td></tr>
+<tr><th>3</th><td>0</td><td>2</td><td class="hit">2</td><td>4</td><td>4</td><td>0</td><td>80</td></tr>
+<tr><th>4</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>11</td></tr></tbody></table>
+<p>スピン 2 は <strong>4 ＋ 9 ＋ 2 ＝ 15 個</strong>。同じスピンが三つの段にまたがる。次元の合計は 4 ＋ 40 ＋ 108 ＋ 80 ＋ 11 ＝ 243 ＝ 3⁵ で、入力空間を尽くす。</p>
+<h3>六月の係数が現れる場所</h3>
+<p>最後の段で知られていた係数 (−2)<sup>n−1</sup> は、各段の初応答を成分ごとの縮約と積で書くと <strong>(−2)<sup>d</sup></strong> として現れる。コピー数を数える式と、応答そのものを求める式の両方を示す。</p>
+<p class="small">アキ × ResiLab-Kohaku（琥珀）　／　数学研究稿 v1　／　外部査読前</p>
+<footer><span>挿入深度とスピンの全長分類</span><span>01　/　07</span></footer>
+</section>
+<aside id="lab">
+<div class="tag">EXPLORER　/　全体と一つの配置</div>
+<h2>隙間を選んでラダーを読む</h2>
+<p>番号を押すと、左からその番号の隙間を使います。行を選ぶと、その深さの左詰めの配置に切り替わります。すべての数はブラウザの中で整数計算しています。</p>
+<div class="controls"><label>長さ n　<select id="n"></select></label><button id="reset">印を外す</button><button id="full">全部に印</button><button id="four">長さ 4 の両端</button><button id="five">長さ 5 の両端</button></div>
+<div id="gaps" role="group" aria-label="印を付ける隙間"></div>
+<div id="wave" class="box" aria-live="polite"></div>
+<div class="scroll"><table id="tab" aria-label="各段のスピン多重度"></table></div>
+<div id="total" class="small"></div>
+<p class="small">橙の行は同じ深さの全配置の合計。上の緑の欄は選んだ一つの配置に固有の初応答です。記号「·」は 0。長さの上限 24 は表示上の設定です。</p>
+<a href="#proof">定義と証明へ ↓</a>
+</aside>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+const gaps=new Set([1,4]);
+let n=5, T=[];
+function choose(a,b){
+ if(b<0||b>a)return 0n;
+ let p=1n;
+ for(let j=1;j<=b;j++)p=p*BigInt(a-j+1)/BigInt(j);
+ return p;
+}
+function W(m,r,l){
+ if(r<0||l<r||(l-r)%2)return 0n;
+ const a=(l+r)/2,b=(l-r)/2;
+ return BigInt(r+1)*choose(m-1+a,a)*choose(m-2+b,b)/BigInt(a+1);
+}
+function mult(n,d,s){
+ const m=n-d;
+ if(m===1)return BigInt(s===n);
+ let v=0n;
+ for(let j=0;j<=Math.min(d,m-2);j++)v+=choose(m-2,j)*(W(m,s,d-j)+W(m,s-1,d-j));
+ return v;
+}
+function dim(row){return row.reduce((t,x,s)=>t+x*BigInt(2*s+1),0n)}
+function loc(n,gaps){
+ const lengths=[];let len=1;
+ for(let k=1;k<n;k++){
+ if(gaps.has(k))len++;
+ else{lengths.push(len);len=1}
+ }
+ lengths.push(len);
+ let a=[1n];
+ lengths.forEach((l,i)=>{
+ const r=2*l-Number(i>0)-Number(i+1<lengths.length);
+ const b=Array(a.length+r).fill(0n);
+ a.forEach((x,j)=>{if(x)for(let k=Math.abs(r-j);k<=r+j;k+=2)b[k]+=x});
+ a=b;
+ });
+ const row=Array.from({length:n+1},(_,i)=>a[2*i]||0n);
+ return {lengths,row};
+}
+const fmt=x=>x.toLocaleString('en-US');
+function draw(){
+ const d=gaps.size,{lengths,row}=loc(n,gaps);
+ if(!get('gaps').children.length && n>1){
+ for(let i=1;i<n;i++){
+ let b=document.createElement('button');b.textContent=i;b.setAttribute('aria-label','隙間 '+i);
+ b.onclick=()=>{if(gaps.has(i))gaps.delete(i);else gaps.add(i);draw()};
+ get('gaps').append(b);
+ }}
+ Array.from(get('gaps').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(gaps.has(i+1))));
+ const str=row.map((x,i)=>x?(x===1n?'':fmt(x))+'V<sub>'+i+'</sub>':'').filter(Boolean).join(' ⊕ ');
+ get('wave').innerHTML='<strong>深さ '+d+'　'+(d?'隙間 { '+Array.from(gaps).sort((a,b)=>a-b).join(', ')+' }':'通常の積')+'　 /　長さ ('+lengths.join(', ')+')</strong><br>'+str+'<br><strong>この配置で '+fmt(dim(row))+' 次元</strong>　同じ深さの '+fmt(choose(n-1,d))+' 配置で計 '+fmt(dim(T[d]))+' 次元';
+ get('tab').querySelectorAll('tbody tr').forEach((r,i)=>{r.classList.toggle('sel',i===d);r.querySelector('button').setAttribute('aria-pressed',String(i===d))});
+}
+function setN(value,list){
+ n=value;get('n').value=String(n);
+ gaps.clear();list.forEach(i=>{if(i>0&&i<n)gaps.add(i)});
+ get('gaps').replaceChildren();
+ T=Array.from({length:n},(_,d)=>Array.from({length:n+1},(_,s)=>mult(n,d,s)));
+ const total=T.reduce((a,b)=>a+dim(b),0n);
+ get('tab').innerHTML='<thead><tr><th>d ＼ s</th>'+T[0].map((v,i)=>'<th>'+i+'</th>').join('')+'<th>次元</th></tr></thead><tbody>'+T.map((r,i)=>'<tr><th><button aria-label="深さ '+i+'">'+i+'</button></th>'+r.map(x=>'<td>'+(x?fmt(x):'·')+'</td>').join('')+'<td><b>'+fmt(dim(r))+'</b></td></tr>').join('')+'</tbody>';
+ get('tab').querySelectorAll('tbody tr').forEach((r,i)=>r.onclick=()=>{gaps.clear();for(let j=1;j<=i;j++)gaps.add(j);draw()});
+ get('total').innerHTML='次元の合計　'+fmt(total)+' ＝ 3<sup>'+n+'</sup>　'+(total===3n**BigInt(n)?'✓':'要確認');
+ draw();
+}
+for(let i=1;i<=24;i++)get('n').add(new Option(i,i));
+get('n').onchange=()=>{const m=Number(get('n').value);setN(m,[1,m-1])};
+get('reset').onclick=()=>{gaps.clear();draw()};
+get('full').onclick=()=>{for(let i=1;i<n;i++)gaps.add(i);draw()};
+get('four').onclick=()=>setN(4,[1,3]);get('five').onclick=()=>setN(5,[1,4]);
+setN(5,[1,4]);
+</script>
+<section class="sheet" id="proof">
+<header><span>AKI LADDER　 /　 定義</span><span>02　/　07</span></header>
+<div class="tag">PROBE DEPTH　<b>02</b></div>
+<h2>隙間を開けるとは、何を測ることか</h2>
+<p>純虚四元数の実空間を V ＝ Im ℍ とし、B<sub>n</sub> ＝ V<sup>⊗n</sup> を考える。n ≥ 1。隙間は左から 1, …, n−1 と番号を振り、全体を G とする。J ⊆ G の各隙間に独立な純虚四元数を挿入し、右端の文字から順に掛ける。次の式をテンソル全体に線形に延長する。</p>
+<div class="eq">R<sub>J</sub>(a₁ | … | a<sub>n</sub>) ＝ a<sub>n</sub> p<sub>n−1</sub> a<sub>n−1</sub> … a₂ p₁ a₁<br><span class="small">i ∈ J なら p<sub>i</sub> ＝ x<sub>i</sub> ∈ V、その他は p<sub>i</sub> ＝ 1。消えるとは全変数で恒等的にゼロになること。</span></div>
+<p>F<sub>−1</sub> ＝ B<sub>n</sub> とする。深さ d までの全検査を通っても見えない部分を F<sub>d</sub>、その深さで初めて見える商空間を L<sub>d</sub> と定める。d の範囲は 0 から n−1。</p>
+<div class="eq plain">F<sub>d</sub> ＝ ⋂<sub>|J| ≤ d</sub> ker R<sub>J</sub>　　　L<sub>d</sub> ＝ F<sub>d−1</sub> / F<sub>d</sub></div>
+<p>同時回転は四元数の共役で表せる。これらは回転で不変な空間で、スピン s の表現 V<sub>s</sub> が L<sub>d</sub> に何個含まれるかを M(n, d, s) と書く。</p>
+<h3>補題 1　許した隙間で切る</h3>
+<p>複素化して ℍ を 2 行 2 列の行列環 A で表す。E ＝ e₁₂、H ＝ e₁₁ − e₂₂、F ＝ e₂₁ と置く。四元数の i, j, k は順に √−1 H、E − F、√−1 (E ＋ F) に対応し、V の複素化はトレース零の行列全体になる。複素化は階数を変えない。</p>
+<p>I で列を切り、各区間内で逆順に掛け、得た行列 B₁, …, B<sub>k</sub> をテンソル積にした写像を P<sub>I</sub> とする。J ⊆ I の全応答を知ると、単位行列とトレース零行列が A を張るので、許した各隙間に任意の行列を入れた応答がわかる。</p>
+<p>隣り合う B<sub>j+1</sub> と B<sub>j</sub> の間に行列単位 e<sub>b(j+1), a(j)</sub> を置く。出力の (a(k), b(1)) 成分は各 B<sub>j</sub> の (a(j), b(j)) 成分の積。P<sub>I</sub> の全座標が回収でき、逆に P<sub>I</sub> から全応答も作れる。従って</p>
+<div class="eq">ker P<sub>I</sub> ＝ ⋂<sub>J ⊆ I</sub> ker R<sub>J</sub>　　　rank P<sub>I</sub> ＝ ∏<sub>区間</sub> (長さ 1 なら 3、他は 4)</div>
+<p>長さ 1 の像は 3 次元。長さ 2 では H², HE, HF, EF が A を張り、さらに可逆な H を掛けても全射性は保たれる。区間ごとの階数を掛ければ右式を得る。□</p>
+<div class="call"><strong>一配置だけの検査との違い</strong>　n ＝ 4、I ＝ {2} のとき P<sub>I</sub> の階数は 4 × 4 ＝ 16。R<sub>{2}</sub> 単独の出力空間は 3 × 4 ＝ 12 次元。ここでは通常の積も合わせて使う。</div>
+<footer><span>ここで使うのは I の全ての部分集合</span><span>RESILAB</span></footer>
+</section>
+<section class="sheet">
+<header><span>AKI LADDER　 /　 証明</span><span>03　/　07</span></header>
+<div class="tag">SIMULTANEOUS BASIS　<b>03</b></div>
+<h2>一組の基底ですべての隙間を読む</h2>
+<p>回転の重みがそれぞれ ＋1, 0, −1 の文字 E, H, F を使い、語 w をE ＞ H ＞ F の辞書式順序で並べる。左の文字が E、または右の文字が F である隙間に印を付け、その集合を D(w) とする。</p>
+<div class="eq">印が付く対　　 <b>EE　 EH　 EF　 HF　 FF</b></div>
+<p>今度は印の付いた隙間で文字を<strong>つなぐ</strong>。連結した各部分は E<sup>a</sup> H<sup>b</sup> F<sup>c</sup> と書け、b は 0 か 1。H の直後には F しか置けず、F の直後も F しか置けないためだ。ここで冪は文字の反復を表す。</p>
+<h3>補題 2　語を基底ベクトルに置き換える</h3>
+<p>長さ k ＝ a ＋ b ＋ c の連結部分に、次のテンソルを対応させる。角括弧は指定された次数の係数を取り出す操作。各部分で独立に係数を取り、その順にテンソル積を作って b<sub>w</sub> とする。</p>
+<div class="eq">N(t) ＝ E ＋ tH − t²F　　　<b>N(t)² ＝ 0</b><br>b(E<sup>a</sup> H<sup>b</sup> F<sup>c</sup>) ＝ (−1)<sup>c</sup> [t<sup>b+2c</sup>] N(t)<sup>⊗k</sup></div>
+<p>文字の次数を 0, 1, 2 とすると、次数の合計が一定の語のうち最大のものは E を最多にし、必要なら H を一つ置き、残りを F にした語になる。先頭項の符号は (−1)<sup>c</sup> で打ち消される。従って b<sub>w</sub> は w を係数 1 で先頭に持つ三角基底をなす。各項の重みは共通で、語の E の数から F の数を引いた値になる。例えば b<sub>EF</sub> ＝ E ⊗ F ＋ F ⊗ E − H ⊗ H。</p>
+<p>印を一つでも切らずに P<sub>I</sub> で掛けると、その場所で同じ N(t) が隣り合って積がゼロになる。係数を取ってもゼロ。残る候補は D(w) ⊆ I の語だけだ。</p>
+<p>候補を数える。I で切った各区間の内部には印がない。長さ 1 なら 3 通り、長さ k ≥ 2 なら以下の 4 通りしかない。</p>
+<div class="eq plain">H<sup>k</sup>　　 FH<sup>k−1</sup>　　 H<sup>k−1</sup>E　　 FH<sup>k−2</sup>E</div>
+<p>候補数は補題 1 の階数に等しい。だから候補の像はすべて一次独立で、取り残した相殺はない。どの I にも同じ基底を使えるので、共通核を取れば次が従う。□</p>
+<div class="box"><strong>深さの決定則</strong>　複素化した F<sub>d</sub> は |D(w)| ＞ d の b<sub>w</sub> が張る。入力をこの基底で展開すれば、係数が非零の項の最小印数が初検出深度になる。零入力はどの段にも現れない。</div>
+<footer><span>印を数える対象は変換後の基底</span><span>RESILAB</span></footer>
+</section>
+<section class="sheet">
+<header><span>AKI LADDER　 /　 証明</span><span>04　/　07</span></header>
+<div class="tag">GAP DECOMPOSITION　<b>04</b></div>
+<h2>配置からスピンの内訳が決まる</h2>
+<p>|I| ＝ d とする。L<sub>d</sub> のうち、同じ深さの I 以外のどの配置にも応答しない部分を L<sub>I</sub> と書き分ける。この記号の添字 I は集合を表す。</p>
+<p>前頁より L<sub>d</sub> の基底は印がちょうど d 個のもの。D(w) ＝ I なら、別の配置で必ず一つ印を切り損ねる。I での応答はその一群の上で単射になる。なぜなら補題 1 の真部分集合での応答はすでにゼロで、補題 2 によって残る像は一次独立だからだ。従って</p>
+<div class="eq"><b>L<sub>d</sub> ＝ ⊕<sub>|I|=d</sub> L<sub>I</sub></b>　　　L<sub>I</sub> の基底は D(w) ＝ I の類</div>
+<p>この分解は回転で保たれる。各空間が応答の核だけで定まるためだ。基底は複素化して作ったが、分解そのものは実数上でも成立する。</p>
+<h3>配置別の定理</h3>
+<p>I でつないだ成分の長さを順に ℓ₁, …, ℓ<sub>m</sub> とする。m ＝ n − d。ひとつの成分しかなければ L<sub>I</sub> ＝ V<sub>n</sub>。二つ以上あれば、次のスピンのテンソル積と同型になる。</p>
+<div class="eq">V<sub>ℓ₁−½</sub>　⊗　( ⊗<sub>2 ≤ j &lt; m</sub> V<sub>ℓⱼ−1</sub> )　⊗　V<sub>ℓₘ−½</sub></div>
+<p>長さ ℓ の連結部分は、重み −ℓ から ℓ まで各 1 語を持つ。印のない境界では、左の語末が E なら最大重み、右の語頭が F なら最小重みなので、それぞれを除く。左端の成分は最大だけ、右端は最小だけ、内部は両方を失う。</p>
+<p>両端の重み区間の中心は −½ と ＋½。積でずれが消える。スピン j の指標 χ<sub>j</sub> は重み −j から j を一度ずつ含むので上式を得る。半整数は SU(2) の記法であり、両端の積は整数スピンに分解できる。□</p>
+<h3>長さ 4、深さ 2 の二つの配置</h3>
+<div class="grid">
+<div class="box"><div class="draw"><span>1</span><i></i><span>2</span><i></i><span>3</span><i class="sep"></i><span>4</span></div>
+<strong>{1, 2}　長さ (3, 1)</strong><br>V<sub>5/2</sub> ⊗ V<sub>1/2</sub> ＝ V₂ ⊕ V₃<br><strong>12 次元</strong>　反対側の {2, 3} も同じ</div>
+<div class="box"><div class="draw"><span>1</span><i></i><span>2</span><i class="sep"></i><span>3</span><i></i><span>4</span></div>
+<strong>{1, 3}　長さ (2, 2)</strong><br>V<sub>3/2</sub> ⊗ V<sub>3/2</sub> ＝ V₀ ⊕ V₁ ⊕ V₂ ⊕ V₃<br><strong>16 次元</strong>　ここだけ V₀ と V₁ が出る</div></div>
+<footer><span>12 ＋ 16 ＋ 12 ＝ 40 次元</span><span>RESILAB</span></footer>
+</section>
+<section class="sheet">
+<header><span>AKI LADDER　 /　 証明</span><span>05　/　07</span></header>
+<div class="tag">MULTIPLICITIES　<b>05</b></div>
+<h2>全配置を足す閉じた式</h2>
+<p>χ<sub>j</sub>(z) ＝ z<sup>−j</sup> ＋ … ＋ z<sup>j</sup> とし、u で印の数を数える。長さ j ＋ 1 の連結成分には印が j 個ある。<span style="white-space:nowrap">D ＝ (1 − uz)(1 − u/z)</span> と置くと、等比級数の和から</p>
+<div class="eq plain">∑<sub>j ≥ 0</sub> χ<sub>j+½</sub>(z)u<sup>j</sup> ＝ (z<sup>½</sup> ＋ z<sup>−½</sup>) / D　　　∑<sub>j ≥ 0</sub> χ<sub>j</sub>(z)u<sup>j</sup> ＝ (1 ＋ u) / D</div>
+<p>n を順序付きで m ＝ n − d 個の正整数に分ける各方法が、ちょうど一つの配置に対応する。m ≥ 2 のとき端の級数を二つ、内部の級数を m − 2 個掛けると</p>
+<div class="eq">χ(L<sub>d</sub>) ＝ [u<sup>d</sup>] (2 ＋ z ＋ z<sup>−1</sup>) (1 ＋ u)<sup>m−2</sup> / D<sup>m</sup></div>
+<h3>全長定理　M(n, d, s) の非負な有限和</h3>
+<p>スピン s は非負整数。m ＝ 1 のときは s ＝ n で 1、それ以外は 0。m ≥ 2 では a ＝ (L ＋ r) / 2、b ＝ (L − r) / 2 と置き、r, a, b のどれかが非負整数でなければ W を 0 とする。丸括弧に上下二つの数を置く記法は二項係数。</p>
+<div class="eq">W<sub>m</sub>(r, L) ＝ <span style="white-space:nowrap">(r ＋ 1) / (a ＋ 1)</span>　<span class="k"><span>m − 1 ＋ a</span><span>a</span></span> <span class="k"><span>m − 2 ＋ b</span><span>b</span></span>
+<br><br><b>M(n, d, s) ＝ ∑<sub>j</sub> <span class="k"><span>m − 2</span><span>j</span></span> [ W<sub>m</sub>(s, d − j) ＋ W<sub>m</sub>(s − 1, d − j) ]</b><br><span class="small">和の範囲は j ＝ 0, …, min(m − 2, d)</span></div>
+<p><strong>証明。</strong> h<sub>r</sub> を D<sup>−m</sup> の u<sup>L</sup> z<sup>r</sup> の係数とする。a, b が非負整数なら h<sub>r</sub> は二項係数 C(m−1＋a, a) と C(m−1＋b, b) の積で、他は 0。r ≥ 0 かつ h<sub>r</sub> ≠ 0 では</p>
+<div class="eq plain">h<sub>r+2</sub> / h<sub>r</sub> ＝ b(m ＋ a) / ((a ＋ 1)(m − 1 ＋ b))</div>
+<p>従って h<sub>r</sub> − h<sub>r+2</sub> ＝ W<sub>m</sub>(r, L)。スピン s の個数は重み s の個数から重み s ＋ 1 の個数を引けばよい。2 ＋ z ＋ z<sup>−1</sup> を掛けた後の差は (h<sub>s</sub> − h<sub>s+2</sub>) ＋ (h<sub>s−1</sub> − h<sub>s+1</sub>)。s ＝ 0 の第 2 項は対称性で消える。残る (1 ＋ u)<sup>m−2</sup> を展開して上式を得る。□</p>
+<div class="call"><strong>各段の最高スピンは d ＋ 1。</strong>　どの配置からも一つずつ現れ、合計 C(n−1, d) 個。最後の段には V<sub>n</sub> 一つだけが残る。残存核 F<sub>d</sub> の個数は、d より深い全行の和で復元できる。</div>
+<footer><span>任意の有限長 n ≥ 1</span><span>RESILAB</span></footer>
+</section>
+<section class="sheet">
+<header><span>AKI LADDER　 /　 応答の値</span><span>06　/　07</span></header>
+<div class="tag">REAL QUATERNIONS　<b>06</b></div>
+<h2>各段に (−2)<sup>d</sup> が現れる</h2>
+<p>実数上で、隣接した二文字だけを逆順に掛け、残りはすべて別々のままにする写像を μ<sub>i</sub> とする。I のどの隙間でも、この一回の積で消えるテンソルの空間を Q<sub>I</sub> とする。</p>
+<div class="eq">Q<sub>I</sub> ＝ ⋂<sub>i ∈ I</sub> ker μ<sub>i</sub> ＝ ⊗<sub>j=1,…,m</sub> S<sup>ℓⱼ</sup><sub>0</sub> V</div>
+<p>S<sup>ℓ</sup><sub>0</sub> V は完全対称かつトレース零のテンソル。隣接積の実部はトレースの負、虚部は反対称部分に対応する外積である。両方が消えると隣接対が対称かつトレース零になる。連結部分の隣接交換は全置換を生成するので、全体でもこの条件が成り立つ。</p>
+<h3>実空間に代表を取る</h3>
+<p>μ<sub>i</sub> はその一箇所以外をすべて切った P と同じ核を持つ。補題 2 より Q<sub>I</sub> の複素化は D(w) ⊇ I の b<sub>w</sub> が張る。|I| ＝ d のとき、さらに印が一つ以上ある項を集めると</p>
+<div class="eq plain">Q<sub>I</sub> ∩ F<sub>d</sub> ＝ ∑<sub>i ∉ I</sub> Q<sub>I ∪ {i}</sub>　　　L<sub>I</sub> ≅ Q<sub>I</sub> / (Q<sub>I</sub> ∩ F<sub>d</sub>)</div>
+<p>標準内積で Q<sub>I</sub> 内のこの核の直交補空間を U<sub>I</sub> とする。各段の商で直和になり、最も浅い段から順に持ち上げられるため、B<sub>n</sub> ＝ ⊕<sub>I ⊆ G</sub> U<sub>I</sub>。異なる配置の代表すべてが互いに直交するとは限らない。</p>
+<h3>初応答の公式</h3>
+<p>Q<sub>I</sub> の単純テンソルを考え、各成分の対称トレース零テンソルを S<sub>j</sub> とする。成分内の ℓ<sub>j</sub> − 1 個の変数を縮約し、一本のベクトルを残したものを C<sub>j</sub> と書く。一文字の成分はそのまま残す。次の式を線形に延長する。</p>
+<div class="eq"><b>R<sub>I</sub>(S₁ ⊗ … ⊗ S<sub>m</sub>) ＝ (−2)<sup>d</sup> C<sub>m</sub> … C₁</b></div>
+<p><strong>証明。</strong> 純虚四元数の積 v x u を展開すると、ベクトル部は −⟨v,x⟩u − ⟨x,u⟩v ＋ ⟨v,u⟩x、実部は −⟨v × x,u⟩。対称トレース零の二添字で和を取ると実部と第 3 項が消え、初めの二項が一致する。従って縮約ごとに −2 が掛かる。縮約後も対称トレース零なので、全成分で計 ∑(ℓ<sub>j</sub> − 1) ＝ d 回繰り返せる。□</p>
+<p class="small">I の隙間を一つでも外せば μ<sub>i</sub> によりゼロ。従ってこの写像は U<sub>I</sub> 上で単射。I ＝ G とすると Note 06 の (−2)<sup>n−1</sup> が戻る。係数はこの縮約の規約に対する値であり、増幅率の主張を含まない。</p>
+<footer><span>縮約の規約は Note 06 と同一</span><span>RESILAB</span></footer>
+</section>
+<section class="sheet" id="example">
+<header><span>AKI LADDER　 /　 手計算と検証</span><span>07　/　07</span></header>
+<div class="tag">WORKED EXAMPLE　<b>07</b></div>
+<h2>両端を開けると現れる四項</h2>
+<p>S ＝ i ⊗ i − j ⊗ j と置く。S は対称でトレースは 1 − 1 ＝ 0。五文字のテンソル T を次で作る。下の語の連結はテンソル積を表す。</p>
+<div class="eq">T ＝ S ⊗ k ⊗ S ＝ iikii − iikjj − jjkii ＋ jjkjj</div>
+<div class="box"><div class="draw"><span>1</span><i></i><span>2</span><i class="sep"></i><span>3</span><i class="sep"></i><span>4</span><i></i><span>5</span></div>
+<p style="text-align:center">隙間 {1, 4} を使う　／　連結した長さは (2, 1, 2)</p></div>
+<p>左右どちらの S も、直接掛ければ i² − j² ＝ 0 になる。従って片端でも外す配置では、ほかにいくつ変数を入れても応答は消える。</p>
+<p>両端にそれぞれ i を入れると、各 S の縮約 C<sub>S</sub>(i) ＝ i。中央には k が残る。</p>
+<div class="eq"><b>R<sub>{1,4}</sub>(T)(i, i) ＝ (−2)² i k i ＝ 4k ≠ 0</b></div>
+<p>これで深さ 2 が初検出で、包含関係で極小の配置は {1, 4} 一つと決まった。</p>
+<h3>検証の範囲</h3>
+<table><thead><tr><th>照合したもの</th><th>範囲</th><th>結果</th></tr></thead><tbody>
+<tr><th>元の応答を整数行列で消去し、配置の追加ごとに照合</th><td>n ＝ 1〜8</td><td>255 配置一致</td></tr>
+<tr><th>基底の語の数え上げと二項係数の式</th><td>n ＝ 1〜50</td><td>44,200 マス一致</td></tr>
+<tr><th>実基底で初応答の値と符号を直接検算</th><td>n ＝ 1〜6</td><td>83,835 件一致</td></tr>
+<tr><th>個別の入力の基底変換と実四元数の直接積</th><td>n ＝ 1〜5</td><td>409 例一致</td></tr></tbody></table>
+<p class="small">整数行列の検算では、同じ深さの配置を辞書式に一つずつ追加し、階数の増分を調べた。全配置の独立性と任意長での成立は 2〜5 頁の証明が担う。</p>
+<h3>出発点と到達点</h3>
+<p>既存の <a href="https://github.com/residual-chart-lab/free-number-core/blob/fb42c1fb7111c5558d56ab8b7cf346f965ffbaca/notes/06-general-vertical-response-theorem.md">Note 06</a> は最高スピンの係数を、Depth-Generated Geometry は最初と最後の境界を扱った。ここで <a href="https://github.com/residual-chart-lab/free-number-core/blob/fb42c1fb7111c5558d56ab8b7cf346f965ffbaca/notes/11-spin-depth-filtration.md">Note 11 §6</a> の中間段を含む多重度を求め、どの配置で現れるかまで分けた。範囲は異なる内部の隙間に独立な純虚四元数を置く検査に限る。</p>
+<footer><span>AKI　×　RESILAB-KOHAKU</span><span>数学研究稿　 /　 v1</span></footer>
+</section>
+</html>

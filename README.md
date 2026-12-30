@@ -38,6 +38,16 @@ One probe distinguishes this pair. Which probes distinguish **every** pair of di
 
 Free Numbers Core v1.0.0 is a quaternionic exact-response framework for finite boundary words. It studies information that is lost under ordinary quaternionic compression but remains recoverable through canonical probe insertion.
 
+## Aki Ladder · Which gaps first reveal a difference?
+
+At length four, three of the six spin-2 copies first appear with one probe
+and three with two. At length five the split is 4, 9 and 2 across three depths.
+This research draft addresses [Note 11 §6](notes/11-spin-depth-filtration.md)
+for every finite length and identifies the contribution of each set of gaps.
+Independent review and reproduction are welcome. The frozen Core is unchanged.
+
+[アキちゃんラダー · 日本語の案内と検算](research/aki-ladder/) · [Proof in Japanese (PDF)](research/aki-ladder/Aki-Ladder.pdf) · [Theorem and proof in English](research/aki-ladder/THEOREM.md) · [Second proof](research/aki-ladder/DUAL.md)
+
 ## HARIGANE 01–12 · What changes when a history becomes a reader?
 
 A ring of six sites evolves under one fixed local rule. Initially, every site
