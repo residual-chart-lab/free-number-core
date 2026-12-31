@@ -52,6 +52,21 @@ Independent review and reproduction are welcome. The frozen Core is unchanged.
 
 [アキちゃん琥珀ラダー · 日本語の案内と検算](research/aki-ladder/) · [Proof in Japanese (PDF)](research/aki-ladder/Aki-Ladder.pdf) · [Theorem and proof in English](research/aki-ladder/THEOREM.md) · [Second proof](research/aki-ladder/DUAL.md)
 
+## HARIGANE 13–14 · Which gaps can a reader tell apart?
+
+[13　同じ返事の、その先](research/harigane-2026-12-26/13/) · [14　読み手を先に置かない](research/harigane-2026-12-26/14/) · [二枚定理とその限界](research/harigane-2026-12-26/14/TWO.md)
+
+Two histories can give identical answers under every common continuation.
+Can an insertion still distinguish positions inside them? [Study 13](research/harigane-2026-12-26/13/CONTEXT.md)
+characterizes agreement under continuation by 20 coordinates. [Study 14](research/harigane-2026-12-26/14/GAPS.md)
+allows the reader to reuse marks from the original history. In this model,
+at most two kinds of marks suffice to test every distinguishable pair of
+gaps in that history. [One kind can fail even with unlimited repetitions](research/harigane-2026-12-26/14/MEMORY.md).
+
+These are unreviewed research drafts in Japanese. To reproduce the checks,
+run `python -IB audit.py` in each study directory with Python 3.10 or later.
+Open the included HTML files locally for the interactive experiments.
+
 ## HARIGANE 01–12 · What changes when a history becomes a reader?
 
 A ring of six sites evolves under one fixed local rule. Initially, every site

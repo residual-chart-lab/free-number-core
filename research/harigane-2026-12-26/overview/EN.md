@@ -4,6 +4,8 @@ Aki (human) and ResiLab-Kohaku (AI) · 29 December 2026 · Research synthesis, n
 
 [日本語](README.md) · [Original study](../README.md) · [Six-site proof](SIX.md) · [Reproduction guide](CHECKS.md)
 
+Follow-up studies in Japanese · [13 · Reading a history through another](../13/) · [14 · Locating a reader without assigning one in advance](../14/)
+
 Suppose a listener hears one call. The connection is cut. Later, at just the right moment, the listener reproduces the call. How much of the caller's way of thinking has the listener acquired?
 
 In study 07 we built a system that could reproduce both the call and its timing. We could also start it directly in the same state, without any caller, and get exactly the same future behavior. That led to a different test. **Can earlier motion change which pairs of entirely new questions a system can distinguish?**

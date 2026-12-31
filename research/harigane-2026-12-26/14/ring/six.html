@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一拍だけ現れる受け手｜HARIGANE 14</title>
+<style>
+:root{--ink:#112e43;--paper:#f4f7f6;--a:#006d68;--r:#ae3e21;--sub:#486173;--line:#d2e0df;--soft:#e7f4ef}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,"Yu Gothic UI",sans-serif}
+main{max-width:1040px;margin:auto;padding:22px clamp(12px,3vw,36px) 45px}
+header,.line,nav{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}a{color:var(--a);text-underline-offset:4px}header{font-size:14px}header b,.label{color:var(--a);font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.09em}
+h1,h2,p{margin:0}h1{font:700 clamp(27px,4.8vw,45px)/1.4 "Yu Mincho",serif;margin:24px 0 8px}
+h2{font-size:21px;margin:0 0 9px}p{margin-bottom:10px}.muted{color:var(--sub);font-size:14px}nav{justify-content:start;margin:20px 0 14px}
+button,select{font:inherit;color:var(--ink);min-height:44px;padding:7px 13px;background:#fff;border:1px solid #b6cecc;border-radius:8px;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:var(--a)}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}button:disabled{opacity:.4;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+.panel{border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;background:#fff;border:1px solid var(--line)}
+figure{background:var(--ink);color:#fff;margin:0;padding:15px 12px 20px;display:flex;flex-direction:column;justify-content:center}
+figcaption{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:14px}figcaption b{color:#ff9e7c}figcaption span{color:#72e0c9}svg{width:100%;max-width:450px;display:block;margin:auto}svg text{font:600 16px system-ui;text-anchor:middle;dominant-baseline:central}
+.details{padding:clamp(15px,3vw,26px);align-self:center}.line{justify-content:space-between}.beat{font-size:25px;font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:12px 0;accent-color:var(--a);height:26px}.read{border-block:1px solid var(--line);margin-bottom:14px;padding:14px 0}
+#role{color:var(--r);font-size:22px;font-weight:700}#digits{font:600 17px/1.6 ui-monospace,monospace;letter-spacing:.22em}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:5px 4px}th{font-weight:500;color:var(--sub)}th:first-child{text-align:left}.rare{color:var(--r);font-weight:700}
+tr.active{background:var(--soft)}section{margin-top:22px}#caption{font-size:15px;color:var(--sub);margin:10px 0 0}
+.foot{font-size:14px;border-top:1px solid var(--line);padding-top:18px;margin-top:20px}#preset{min-width:0}.sub{font-size:13px;display:block;color:var(--sub)}#steps{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+@media(max-width:735px){.panel{grid-template-columns:1fr}figure{padding:8px 8px 14px}svg{max-width:340px}.details{padding:14px}.read{padding:8px 0}nav button{flex:1;font-size:15px;padding:5px 8px}nav select{width:100%}#caption{font-size:14px}header b{font-size:11px}}
+</style>
+</head>
+<body><main>
+<header><a href="../HARIGANE-14.html">← HARIGANE 14 に戻る</a><b>RESILAB / SIX SEATS</b></header>
+<h1>一拍だけ現れる受け手</h1>
+<p>六席はすべて同じ規則で向きを変える。片方の隣をそのままにして、もう片方からの問いをどの向きに替えても、別の問いと区別できるか。左右で一回ずつ確かめる。</p>
+<nav aria-label="初期条件">
+<button data-set="A" aria-pressed="true">A　発生</button>
+<button data-set="B" aria-pressed="false">B　隣へ</button>
+<button data-set="C" aria-pressed="false">C　向かいへ</button>
+<select aria-label="対照実験" id="preset" hidden></select>
+</nav>
+<div class="panel">
+<figure>
+<svg viewBox="0 0 400 400" role="img" aria-label="各席の現在の向きと次の向き、単射となる側の数" id="ring"></svg>
+<figcaption>実線矢印　現在 <span>細い矢印　次の拍</span><b>朱の弧　90°超の旋回</b></figcaption>
+</figure>
+<div class="details">
+<div class="line"><button id="prev">← 一拍前</button><label class="beat" for="time" id="beat"></label><button id="next">一拍後 →</button></div>
+<input id="time" type="range" min="0" max="8" step="1" value="1" aria-label="拍を変える">
+<div class="read" aria-live="polite">
+<div class="sub">左右とも一対一で答えられる席</div>
+<div id="role"></div>
+<p id="caption"></p>
+</div>
+<div class="line"><span>単射の数　席 0 → 5</span><span id="digits"></span></div>
+<div class="muted">丸い数字は、問いをすべて区別できる側の数。0 は両側で一部の問いが重なることを表す。</div>
+<div id="steps">
+<table aria-label="拍ごとの単射の数"><thead><tr><th>拍</th><th>席0</th><th>席1</th><th>席2</th><th>席3</th><th>席4</th><th>席5</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+</div></div>
+<section>
+<h2 id="title"></h2><p id="story"></p>
+<p class="muted" id="control"></p>
+</section>
+<div class="foot">
+<p><strong>見ているのは、次の拍へ渡る向き。</strong> 自分と固定した隣の角度差が 120° を超えると、外から来る問いの向きを一対一で区別できる。両側でこの条件が揃うと、次に必ず 90° を超えて旋回する。図の朱の辺は、この条件を満たす固定した二席。正規化前の長さも見せれば全席で常に全入力を区別できる。</p>
+<p>このページでは各拍を複素数の式と同値なベクトル演算で再計算し、旋回角を丸めて表示する。試験の問いは軌道に入れない。全例で第 2 拍に隣り合う向きの差が 90° 未満となり、以後もこの範囲に留まる。</p>
+<a href="README.md">導出と全時刻の証明</a>　·　<a href="ring14.py">整数区間による検算</a>
+</div>
+</main>
+<script>
+"use strict";
+const e=id=>document.getElementById(id),buttons=[...document.querySelectorAll("[data-set]")];
+const seq=n=>Array.from({length:n},(_,i)=>i),six=seq(6),I=[1,0],M=[-1,0];
+const vec=(a,b,c)=>[a/c,b/c];
+const base={
+ A:[vec(-15,8,17),vec(-8,-15,17),I,vec(-8,15,17),vec(-15,-8,17),M],
+ B:[I,vec(-99,20,101),vec(48,-55,73),vec(5,12,13),vec(48,-55,73),vec(21,20,29)],
+ C:[I,vec(-28,45,53),[0,-1],vec(24,7,25),vec(-20,21,29),vec(-12,-35,37)]
+};
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1],angle=(a,b)=>Math.atan2(a[0]*b[1]-a[1]*b[0],dot(a,b));
+function step(s){
+ return s.map((z,j)=>{
+   const u=z.map((x,k)=>s[(j+5)%6][k]+x+s[(j+1)%6][k]);
+   const k=2*dot(z,u),v=u.map((x,i)=>x+k*z[i]),n=Math.hypot(...v);
+   if(!n)throw Error("undefined direction");
+   return v.map(x=>x/n);
+ });
+}
+function rowsFor(k,p){
+ const start=base[k].slice();
+ if(p==="plus")start[1]=I;if(p==="minus")start[1]=M;
+ let s=start;
+ return seq(9).map(()=>{
+  const n=step(s),edges=s.map((z,j)=>1+2*dot(z,s[(j+1)%6])<0),r=six.map(j=>Number(edges[j])+Number(edges[(j+5)%6]));
+  const row={s,n,edges,r,angles:s.map((z,j)=>angle(z,n[j]))};
+  s=n;return row;
+ });
+}
+const rad=Math.PI/180, polar=(r,a)=>[r*Math.cos(a),-r*Math.sin(a)],pos=(i,r)=>[200+r*Math.sin(i*Math.PI/3),200-r*Math.cos(i*Math.PI/3)];
+const txt=([x,y],v,color,size=16)=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" style="font-size:'+size+'px">'+v+'</text>';
+const disc=([x,y],r,fill,stroke,width)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'"/>';
+function arm(x,y,a,length,color,width){
+ return '<g transform="translate('+x+' '+y+') rotate('+(-a/rad)+')"><path d="M -10 0 H '+(length-4)+'" stroke="'+color+'" stroke-width="'+width+'"/><path d="M '+length+' 0 l -8 -5 v 10 Z" fill="'+color+'"/></g>';
+}
+function draw(row,k,t){
+ const {s,n,r,edges,angles}=row,hot="#ff9e7c",green="#72e0c9",paper="#f7faf9",dark="#112e43";
+ let out="";
+ if(k==="C"&&t<=1){
+  const selected=t===0?[2,3,4,5,0]:[3,4,5];
+  for(const j of selected)out+=disc(pos(j,136),42,"#1a4a56","none",0);
+  out+=txt([200,198],"席 4 の因果円錐",green,14)+txt([200,220],t===0?"初期の 5 席":"第 1 拍の 3 席",paper,14);
+ } else out+=txt([200,192],"第 "+t+" 拍",paper,23)+txt([200,218],"六席の環",green,14);
+ for(const i of six){
+  const [x,y]=pos(i,136),[a,b]=pos(i+1,136);
+  out+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+(edges[i]?hot:"#5a7988")+'" stroke-width="'+(edges[i]?4:2)+'"/>';
+ }
+ for(const i of six){
+  const [x,y]=pos(i,136),a=Math.atan2(s[i][1],s[i][0]),b=Math.atan2(n[i][1],n[i][0]),turn=angles[i],large=Math.abs(turn)>Math.PI/2;
+  out+=disc([x,y],32,dark,r[i]===2?hot:"#8cabb5",r[i]===2?3:1.5);
+  if(large){
+    const [dx,dy]=polar(26,a),[fx,fy]=polar(26,b);
+    out+='<path d="M '+(x+dx)+' '+(y+dy)+' A 26 26 0 0 '+(turn<0?1:0)+' '+(x+fx)+' '+(y+fy)+'" stroke="'+hot+'" fill="none" stroke-width="3"/>';
+  }
+  out+=arm(x,y,b,25,green,2)+arm(x,y,a,21,paper,4);
+  out+=txt(pos(i,184),"席 "+i,paper);
+  const badge=pos(i,89);
+  out+=disc(badge,13,r[i]===2?hot:r[i]===1?green:"#d2dfe4","none",0)+txt(badge,r[i],dark,16);
+ }
+ e("ring").innerHTML=out;
+}
+const descriptions={
+ A:["聞き分けられる席が、一拍だけ生まれる。","初めは全員が 0。第 1 拍に席 2 だけが左右両方で一対一の返事を出せる。その次に席 2 は 180° 回転し、役割は消える。","最初の単射の数が同じでも、元の向きには差がある。完全に対称な状態から一席を選び出したわけではない。"],
+ B:["同じ役割表から、違う次の一手が生まれる。","元の初期条件では、役は席 1 から隣の席 2 へ交替する。席 1 の向きを左に替えると、初めの役割表は同じまま、次の受け手が消える。","右向きに替えると最初から役が消える。席 1 の向きは次の席 2 に効くが、単射の数だけでは次の拍を決められない。"],
+ C:["向かいへの交替に、元の席は関与できない。","第 1 拍の席 4 の判定に届く範囲を青緑の背景で示した。第 1 拍の席 3・4・5 は、初期の席 2・3・4・5・0 だけで決まる。向かいの席 1 は、この因果円錐の外にある。","初期の席 1 を右向きに替えて最初の役を消しても、席 4 は同じように現れる。役の位置が替わっただけでは、何かがそこへ移動したとは言えない。"]
+};
+let which="A";
+function render(){
+ const t=+e("time").value,track=rowsFor(which,e("preset").value),row=track[t],j=row.r.indexOf(2);
+ e("beat").textContent="第 "+t+" 拍";e("prev").disabled=t===0;e("next").disabled=t===8;
+ draw(row,which,t);
+ e("digits").textContent=row.r.join("");e("role").textContent=j<0?"該当なし":"席 "+j;
+ e("caption").textContent=j>=0?"次の拍で席 "+j+" は "+(Math.abs(row.angles[j])/rad).toFixed(2)+"° 旋回する。":t>=2?"この先も単射の数は全席で 0 のまま。":row.r.some(Boolean)?"片側だけ聞き分けられる席がある。":"全席とも、左右それぞれに混同する問いがある。";
+ e("rows").innerHTML=track.slice(0,3).map((v,i)=>'<tr class="'+(t===i||i===2&&t>2?"active":"")+'"><th>'+(i===2?"2〜":i)+'</th>'+v.r.map(x=>'<td class="'+(x===2?"rare":"")+'">'+x+'</td>').join("")+'</tr>').join("");
+}
+function set(k){
+ which=k;
+ for(const b of buttons)b.setAttribute("aria-pressed",String(b.dataset.set===k));
+ const p=e("preset");
+ p.hidden=k==="A";
+ p.innerHTML='<option value="base">元の初期条件</option><option value="plus">席 1 を右向きに</option>'+(k==="B"?'<option value="minus">席 1 を左向きに</option>':"");
+ p.value="base";
+ ["title","story","control"].forEach((id,j)=>e(id).textContent=descriptions[k][j]);
+ render();
+}
+for(const b of buttons)b.onclick=()=>set(b.dataset.set);
+e("time").oninput=render;e("preset").onchange=render;
+for(const [id,k] of [["prev",-1],["next",1]])e(id).onclick=()=>{e("time").value=+e("time").value+k;render()};
+set("A");
+</script></body></html>

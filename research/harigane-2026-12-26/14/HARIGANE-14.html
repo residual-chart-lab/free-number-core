@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HARIGANE 14｜二枚の印で何が読めるか</title>
+<style>
+:root{--paper:#f2f5f2;--ink:#102e43;--sub:#475f70;--teal:#00695e;--edge:#cdded9;--pale:#e3f2ee;--heat:#a73c1e;--milk:#fcfefc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 system-ui,"Yu Gothic UI",sans-serif;font-feature-settings:"palt" 1}
+main{max-width:1050px;margin:auto;padding:22px clamp(14px,4vw,42px) 50px}
+header,nav,.row,.split,.line{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}header,.split{justify-content:space-between}header{padding-bottom:16px;border-bottom:1px solid var(--edge);font-size:14px}nav{font-size:14px}
+a{color:var(--teal);text-underline-offset:4px}.flag,.part,.mono{font:600 13px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.08em;color:var(--teal)}
+h1,h2,p{margin:0}h1{font:700 clamp(28px,4.8vw,50px)/1.45 "Yu Mincho",serif;letter-spacing:.025em;margin:23px 0 10px}
+h2{font-size:clamp(20px,3vw,26px);line-height:1.48;margin:5px 0 10px}p{max-width:51em;margin:5px 0 12px}.lead{font-size:17px}section{border-top:1px solid var(--edge);padding-top:25px;margin-top:28px}section:first-of-type{margin-top:20px}small,.sub{color:var(--sub);font-size:14px}.sub{line-height:1.75}
+button,select{font:inherit;font-weight:500;color:var(--ink);cursor:pointer;min-height:43px;border:1px solid #acc5c2;border-radius:8px;padding:6px 12px;background:var(--milk);max-width:100%}
+button:hover,select:hover{border-color:var(--teal)}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}button:disabled{opacity:.38;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #cb5327;outline-offset:2px}
+.panel{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:16px;background:var(--milk);border:1px solid var(--edge);margin:16px 0 12px}
+.panel>div,.card{padding:clamp(15px,2.4vw,26px);min-width:0}.dark{background:var(--ink);color:#fff}.dark .part,.mint{color:#8de8cf}.dark .sub{color:#ccdbdf}
+label{font-size:14px;display:block;color:var(--sub)}.choose{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.choose select{display:block;width:100%;margin-top:4px;font-size:18px}
+.row{gap:7px}.row button{font-size:14px;padding:6px 10px}.line{margin-top:15px}
+.path{display:grid;grid-template-columns:1fr 24px 1fr;align-items:center;gap:2px;margin:13px 0;text-align:center}.path b{display:block;font:600 clamp(24px,3.7vw,36px)/1.6 ui-monospace,monospace;color:#fff}.path b.hot{color:#ffb493}.path span{font-size:13px;color:#c8d9e1}.path>strong{font-size:22px;color:#8de8cf}
+.track{display:flex;align-items:center;gap:4px;border-top:1px solid #39566b;padding-top:14px;flex-wrap:wrap}.token{font:600 15px/1.4 ui-monospace,monospace;background:#21455d;padding:6px 7px;border-radius:6px}.token.focus{color:#142e41;background:#8de8cf}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--edge);padding:9px 5px}tr:last-child td,tr:last-child th{border:0}th{text-align:left;color:var(--sub);font-weight:500}thead th:not(:first-child){text-align:center}.hot{color:var(--heat);font-weight:700}.same{background:var(--pale);color:var(--teal);font-weight:700}.card{background:var(--milk);border:1px solid var(--edge);border-radius:15px;margin:14px 0 10px}.card table{margin-top:12px}
+#trace{height:110px;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;align-items:end;margin:6px 0 8px}#trace div{text-align:center;font:500 14px/1.35 ui-monospace,monospace}#trace i{display:block;border-radius:4px 4px 0 0;background:#8de8cf;max-width:31px;margin:4px auto}.dark p:last-child{margin-bottom:0}.body{font-size:15px}
+footer{margin-top:32px;padding-top:20px;border-top:1px solid var(--edge)}.rail{background:var(--pale);padding:14px 18px;border-left:3px solid var(--teal);margin:13px 0}
+@media(max-width:720px){.panel{grid-template-columns:1fr}.part,.flag{font-size:12px}body{font-size:15px}.lead{font-size:16px}table{font-size:14px}.choose{gap:7px}.choose select{padding:6px}.card{padding:11px}.row button{padding:6px 8px}.card .row{gap:5px}.token{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><b class="flag">RESILAB　/　HARIGANE 14</b><nav><a href="README.md">研究稿</a><a href="TWO.md">二枚の証明</a><a href="ring/six.html">六席の実験 ↗</a></nav></header>
+<h1>二枚の印で何が読めるか</h1>
+<p class="lead">どこからが読み手で、どこまでが読まれる側か。先に名前を付けず、同じ問いを置いても区別がつかない場所を探す。</p>
+<p class="sub">アキ × ResiLab 琥珀　／　未査読の数理模型　／　このページの計算はブラウザ内で完結します。</p>
+<noscript>実験には JavaScript が必要です。数表と証明は研究稿から読めます。</noscript>
+<section>
+<div class="part">01　/　問いを置く</div>
+<h2>一種類ずつでは、何度試しても見えない。</h2>
+<p>同じ列を二つ用意する。片方には第2印の後、もう片方には第3印の後に、同じ印を挟む。両方の末尾にもう一枚加えて、返事の差をもう一度測ろう。</p>
+<div class="row" aria-label="通った経路"><button data-branch="1" aria-pressed="true">経路 1　B＋S を通る</button><button data-branch="0" aria-pressed="false">経路 0　通らない</button></div>
+<div class="panel">
+<div>
+<div class="part">出会った12種類から選ぶ</div>
+<div class="choose">
+<label>途中に挟む印<select id="ask"></select></label>
+<label>末尾に足す印<select id="tail"></select></label>
+</div>
+<div class="row"><button id="single">同じ印を使う</button><button id="flip">前後を交換</button><button id="restore">二枚の例に戻す</button></div>
+<p id="answer" class="rail body" aria-live="polite"></p>
+<p id="count" class="sub"></p>
+</div>
+<div class="dark">
+<div class="part">二位置の応答差　／　第三成分</div>
+<div class="path"><div><span>全12枚を通過</span><b id="before"></b></div><strong>→</strong><div><span>末尾に一枚追加</span><b id="after"></b></div></div>
+<div class="track"><span>最初の六枚</span> <span class="token">T</span><span class="token">−T</span><span class="token focus">隙間2</span><span class="token">B</span><span class="token focus">隙間3</span><span class="token">−B</span><span class="token">S</span><span class="token">−S</span></div>
+<div class="sub" style="margin-top:13px">途中の差　／　原列の第6〜12印</div>
+<div id="trace" aria-label="途中の応答差"></div>
+<p class="sub">各棒の高さは絶対値。符号は数値で表示。途中の計算では比較用の印を先に挟み、末尾の一枚はまだ足していない。</p>
+</div>
+</div>
+<p class="sub">二経路は第12印で同じ状態に戻る。経路0にも外から B＋S を持ち込めば、T と組み合わせて同じ 16 が出る。途中に挟む印を後から入手した場合の表示は、原列を再読する対照。 <a href="MEMORY.md">前進だけで行った実験</a></p>
+</section>
+<section>
+<div class="part">02　/　区別が生まれるとき</div>
+<h2>二枚目と三枚目を入れ替えた、七枚の履歴。</h2>
+<p>何も挟まなければ毎回の答えは両方ともゼロ。四枚目に現れた B−T を一枚増やし、過去のどちらの位置に置いたかで返事が変わるかを調べる。</p>
+<div class="card">
+<div class="split"><b>何枚目まで読んだ？</b><div class="row"><button data-n="5">5 枚目</button><button data-n="6">6 枚目</button><button data-n="7">7 枚目</button></div></div>
+<table><thead><tr><th>履歴</th><th>隙間2</th><th>隙間5</th><th>この一問で</th></tr></thead><tbody id="seven"></tbody></table>
+<p id="note" class="body" aria-live="polite"></p>
+</div>
+<p class="sub">表は Y の第三成分。一問の一致だけで全問一致とはいえない。ここでは別途、全ての既出印による検査の結果も証明した。 <a href="WITNESSES.md">六枚と七枚の全列・数表</a></p>
+</section>
+<section>
+<div class="part">03　/　今は同じ、次の違いは四通り</div>
+<h2>どの一枚を加えても、まだ見分けられない。</h2>
+<p>四つの履歴は全て16枚。最後に残る20成分は全てゼロ。各履歴に同じ続きを足し、最後に来た一枚の両脇を、そこまでに出会った印の再使用で区別できるか判定する。</p>
+<div class="card">
+<div class="row"><button data-phase="1">一枚加える</button><button data-phase="2">二枚加える</button></div>
+<table><thead id="axes"></thead><tbody id="matrix"></tbody></table>
+<p id="verdict" class="body" aria-live="polite"></p>
+</div>
+<p class="sub">「同じ」はどの許された検査でも両脇の返事が一致すること。「区別可」は異なる返事をする検査があること。これは今後の通常出力の違いを表す表ではない。 <a href="READER.md">四通りの必要十分性</a></p>
+</section>
+<section>
+<div class="part">04　/　受け手が動く</div>
+<h2>役割の交替は、引き継ぎの証拠になるか。</h2>
+<p>六席が同じ規則で動く別の実験へ。ある席が左右の問いをそれぞれ聞き分けられた次の拍に、その役が向かいの席へ移る。ところが元の席の向きを替えても、向かいにはまだ届かない。</p>
+<a href="ring/six.html">六席を一拍ずつ進める →</a>
+</section>
+<footer><nav><a href="GAPS.md">隙間の公式</a><a href="turn/README.md">前後の交換</a><a href="audit13/README.md">13の再計算</a><a href="REVIEW.md">監査の焦点</a></nav>
+<p class="sub">整数行列で 3q を計算し、表示の直前に3で割る。位置を調べる介入と観測量は研究者が定めた。主体の数や意識の実在は判定していない。</p></footer>
+</main>
+<script>
+"use strict";
+const el=k=>document.getElementById(k),pick=k=>[...document.querySelectorAll("[data-"+k+"]")];
+const press=(k,n)=>pick(k).forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset[k]===n)));
+const vec=f=>Array.from({length:9},(_,i)=>f(Math.floor(i/3),i%3)),O=vec(()=>0);
+const diag=(...v)=>vec((i,j)=>i===j?v[i]:0),edge=(a,b)=>vec((i,j)=>+(i===a&&j===b||i===b&&j===a));
+const mul=(x,y)=>vec((i,j)=>x[3*i]*y[j]+x[3*i+1]*y[3+j]+x[3*i+2]*y[6+j]);
+const plus=(x,y)=>x.map((u,i)=>u+y[i]),sc=(s,x)=>x.map(u=>s*u),neg=x=>sc(-1,x);
+const S=diag(1,-1,0),B=diag(1,1,-2),T=edge(0,1);
+function q3(x){const a=mul(x,x),t=a[0]+a[4]+a[8];return plus(sc(3,a),diag(-t,-t,-t))}
+const skew=(a,b,c)=>{const v=mul(mul(a,b),c);return [v[7]-v[5],v[2]-v[6],v[3]-v[1]]};
+function read3(h){
+ const w=h.map(q3).reduce(plus,O);let z=0,u=O;
+ for(const x of h){z-=2*skew(u,w,x)[2];u=plus(u,x)}
+ return z;
+}
+const run=(h,i,x,f=[])=>read3([...h.slice(0,i),x,...h.slice(i),...f]);
+const diff=(h,x,f=[])=>run(h,3,x,f)-run(h,2,x,f);
+const fmt=x=>String(x%3===0?x/3:x+"/3").replace("-","−");
+const pairs=(...a)=>a.flatMap(x=>[x,neg(x)]);
+const common=pairs(T,B,S);
+const streams=[[...common,...pairs(sc(2,B),sc(2,S),sc(2,plus(S,T)))],[...common,...pairs(plus(B,S),plus(B,neg(S)),sc(2,S))]];
+const names=[["2B","2S","2(S+T)"],["B+S","B−S","2S"]].map(a=>["T","B","S",...a].flatMap(x=>[x,x.length>2?"−("+x+")":"−"+x]));
+let path=1;
+function change(){
+ const h=streams[path],a=+el("ask").value,b=+el("tail").value,x=h[a],y=h[b];
+ const curve=h.slice(5).map((_,n)=>diff(h.slice(0,n+6),x)),u=curve[6],v=diff(h,x,[y]);
+ for(const [key,val] of [["before",u],["after",v]]){el(key).textContent=fmt(val);el(key).className=val?"hot":""}
+ el("answer").textContent=v?"二つの位置が分かれた。途中に挟む印と末尾に足す印は、役割を入れ替えると効き方も変わる。":path===0?"この経路に現れた印だけでは、どの組を選んでも二位置は分かれない。":"この組では終端の差はゼロ。途中を T、末尾を B＋S にしてみよう。";
+ const m=Math.max(1,...curve.map(Math.abs));
+ el("trace").innerHTML=curve.map((z,i)=>'<div>'+fmt(z)+'<i style="height:'+Math.max(2,Math.round(53*Math.abs(z)/m))+'px"></i>'+(i+6)+'</div>').join("");
+}
+function route(k){
+ path=k;press("branch",k);
+ for(const name of ["ask","tail"]){const node=el(name);node.innerHTML=names[k].map((s,i)=>'<option value="'+i+'">'+s+'</option>').join("");node.value=name==="ask"?"0":"6"}
+ const h=streams[k],hits=h.flatMap(x=>h.map(y=>diff(h,x,[y]))).filter(Boolean).length;
+ el("count").textContent="12 × 12 の順序対を全て計算。末尾の追加で差が出るのは "+hits+" 組。";
+ change();
+}
+function seven(n){
+ press("n",n);
+ const rows=[-1,1].map(s=>{
+  const h=[sc(-2,B),sc(s,B),sc(-s,B),plus(B,neg(T)),T,plus(B,neg(S)),S].slice(0,n);
+  const u=run(h,2,h[3]),v=run(h,5,h[3]);
+  return '<tr><th>H'+(s<0?"−":"＋")+'</th><td>'+fmt(u)+'</td><td>'+fmt(v)+'</td><td class="'+(u===v?"same":"hot")+'">'+(u===v?"一致":"分かれる")+'</td></tr>';
+ });
+ el("seven").innerHTML=rows.join("");
+ el("note").textContent=n===5?"五枚目までは全ての印が可換。既出の印をどう組み合わせても差は出ない。":n===6?"第六印 B−S が来ると、H− の二位置だけが分かれる。二つの履歴の隙間2の差は 32。":"輪が閉じた。H＋ の隙間2と5を境に、二方向から −8 と ＋8 が出て打ち消し合う。";
+}
+const axes=[0,1,2].map(i=>{
+ const [j,k]=[0,1,2].filter(z=>z!==i),x=diag(...[0,1,2].map(z=>z===i?-2:1)),s=diag(...[0,1,2].map(z=>+(z===j)-+(z===k)));
+ return {b:x,t:edge(j,k),z:pairs(x,s,s,s)};
+});
+const cases=[...axes.map(a=>a.z.concat(a.z)),axes[0].z.concat(axes[1].z)];
+function same(h){
+ const a=h[h.length-1];
+ return h.every(x=>h.every(y=>skew(a,q3(y),x).every(z=>z===0)));
+}
+function profile(t){
+ press("phase",t);
+ el("axes").innerHTML='<tr><th>履歴</th>'+axes.map((_,i)=>'<th>T'+(i+1)+(t===1?"":" → B"+(i+1))+'</th>').join("")+'</tr>';
+ const labels=["Z₁ Z₁","Z₂ Z₂","Z₃ Z₃","Z₁ Z₂"];
+ el("matrix").innerHTML=cases.map((h,i)=>'<tr><th>'+labels[i]+'</th>'+axes.map(a=>{
+  const r=same([...h,...(t===1?[a.t]:[a.t,a.b])]);
+  return r?'<td class="same">同じ</td>':'<td>区別可</td>';
+ }).join("")+'</tr>').join("");
+ el("verdict").textContent=t===1?"全ての行が同じ。ここに示した三枚以外のどの一枚を試しても、四つの履歴の判定は揃う。":"列ごとに一組だけが同じ応答を返す。三列を通して見ると、行の並びは四通りに分かれた。";
+}
+for(const [id,fn] of [["branch",route],["n",seven],["phase",profile]])for(const b of pick(id))b.onclick=()=>fn(+b.dataset[id]);
+el("single").onclick=()=>{el("tail").value=el("ask").value;change()};
+el("flip").onclick=()=>{const a=el("ask"),b=el("tail");[a.value,b.value]=[b.value,a.value];change()};
+el("restore").onclick=()=>route(1);
+el("ask").onchange=el("tail").onchange=change;
+route(1);seven(6);profile(2);
+</script>
+</body>
+</html>

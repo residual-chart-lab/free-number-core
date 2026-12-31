@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HARIGANE 13　同じ返事の、その先</title>
+<style>
+:root{color-scheme:light dark;--paper:#f7f6f0;--white:#fffefb;--ink:#142f39;--muted:#4e6268;--line:#d0dcd8;--a:#00766e;--b:#a1401e;--accent:#ebf3ef}
+@media(prefers-color-scheme:dark){:root{--paper:#101d23;--white:#162930;--ink:#eff6f2;--muted:#b6c8c9;--line:#35525d;--a:#62d7c8;--b:#ffac83;--accent:#20363f}}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.8 system-ui,"Yu Gothic UI",sans-serif}
+main{max-width:950px;margin:auto;padding:clamp(17px,4.4vw,55px) clamp(13px,3.8vw,38px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.09em;color:var(--a)}
+h1,h2{font-family:Georgia,"Yu Mincho",serif;line-height:1.45;letter-spacing:.025em;margin:0}h1{font-size:clamp(25px,5vw,44px);margin:18px 0 10px}h2{font-size:clamp(21px,3vw,29px)}
+p{margin:8px 0 15px}nav,.controls{display:flex;flex-wrap:wrap;gap:8px}nav{margin:25px 0 14px}button,select{font:inherit;font-size:15px;min-height:44px;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 14px;cursor:pointer}button:hover{border-color:var(--a)}
+button[aria-pressed=true]{background:var(--ink);color:var(--white);border-color:var(--ink)}button:focus-visible,select:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+section{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:clamp(13px,3.6vw,33px)}.intro,footer,.note{color:var(--muted)}.intro{max-width:47em}.eyebrow{font-size:13px;font-weight:600;letter-spacing:.05em;color:var(--a);margin-bottom:9px}
+.a{color:var(--a)}.b{color:var(--b)}.answer{font-variant-numeric:tabular-nums;font-size:clamp(22px,4vw,33px);line-height:1.35;letter-spacing:-.02em}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}.half{background:var(--accent);padding:16px;border-radius:10px}
+.half small{display:block;margin:4px 0}.seq{font:15px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}
+.result{border-block:1px solid var(--line);margin:20px 0;padding:15px 0;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.signal{position:relative;background:linear-gradient(90deg,transparent 49.85%,var(--muted) 49.85% 50.15%,transparent 50.15%),linear-gradient(transparent 47%,var(--line) 47% 53%,transparent 53%);height:28px;flex:1;min-width:85px}
+.signal i{position:absolute;top:10px;height:8px;left:50%;background:currentColor;transform-origin:left}.signal i:after{display:block;content:"";position:absolute;right:-5px;top:-4px;border:8px solid transparent;border-right:0;border-left:9px solid currentColor}.signal i.zero:after{border:0;height:12px;width:12px;background:currentColor;border-radius:50%;top:-2px;right:-6px}
+.reading{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0}.readout{font-size:15px;line-height:1.75;margin-top:20px}.note,footer{font-size:14px}.note{margin-bottom:0}
+svg{display:block;width:100%;max-width:340px;margin:auto;overflow:visible}
+svg text{fill:currentColor;font-family:system-ui,sans-serif}label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+footer{margin-top:20px}a{color:var(--a);text-underline-offset:4px}
+@media(max-width:580px){.split{grid-template-columns:1fr;gap:9px}.half{padding:12px}.ringbox{display:grid;grid-template-columns:minmax(120px,1fr) 1.15fr;align-items:center;gap:8px}.ringbox .answer{font-size:20px}nav button{flex:1 1 auto}button,select{padding:7px 10px}.result{gap:10px}}
+</style>
+</head>
+<body><main>
+<header><span>RESILAB　/　HARIGANE 13</span><span>AKI × KOHAKU　 2026.12.31</span></header>
+<h1>同じ返事の、その先</h1>
+<p class="intro">返事がゼロのとき、何も働いていないのか。順序を返す。問いを替える。片方の経路を録音に替える。三つの実験で、一度の観察では区別できない場合を比べる。</p>
+<nav aria-label="実験を選ぶ">
+<button data-tab="0" aria-pressed="true">01　順序を逆に</button>
+<button data-tab="1" aria-pressed="false">02　新しい問い</button>
+<button data-tab="2" aria-pressed="false">03　片側を録音</button>
+</nav>
+<section id="p0">
+<div class="eyebrow">印の履歴　／　各六枚</div><h2>両方とも、ひとりでは 0。</h2>
+<p>H と G の印はそのまま、並ぶ順だけを替えられる。どちらか片方を逆にして、もう一度つないでみよう。</p>
+<div class="controls">
+<button id="rh" aria-pressed="false">H を逆順にする</button>
+<button id="rg" aria-pressed="false">G を逆順にする</button>
+</div>
+<div aria-live="polite">
+<div class="split">
+<div class="half"><strong class="a">H の順序</strong><div class="seq" id="hs"></div><small>G の条件で読む</small><div class="reading a"><strong class="answer" id="ha"></strong><div class="signal"><i id="abar"></i></div></div></div>
+<div class="half"><strong class="b">G の順序</strong><div class="seq" id="gs"></div><small>H の条件で読む</small><div class="reading b"><strong class="answer" id="gb"></strong><div class="signal"><i id="bbar"></i></div></div></div>
+</div>
+<div class="result"><strong>結合した返事</strong><div class="signal"><i id="sumbar"></i></div><strong class="answer" id="total"></strong></div>
+<p id="exp1"></p></div>
+<p class="note">記号 X はそれぞれの列で使う B と一枚目の正の印の和。H では B＋S、G では B＋T。k は結果の軸。順序の反転で、相手に渡す条件は変わらない。<a href="CONTEXT.md">式と証明</a></p>
+</section>
+<section id="p1" hidden>
+<div class="eyebrow">六席の環　／　席 0 の一拍目</div><h2>どの二問を同じと読むか。</h2>
+<p>席 0 の初期方向だけが違う A と B。両隣を同じ設定で動かす。各試験は同じ初期状態からやり直す。</p>
+<div class="controls"><button data-q="0" aria-pressed="true">基準</button><button data-q="1" aria-pressed="false">問 ＋</button><button data-q="-1" aria-pressed="false">問 −</button></div>
+<div aria-live="polite"><div class="split" id="qgrid"></div><p id="exp2"></p></div>
+<p class="note">矢印は座席が次に渡す向き。右向きを 0° とする。規格化する前の長さは参考値。基準の二条件で、内部の一か所だけに探針を置く全試行は差ゼロ。両方に置くと差が出る。<a href="MATH.md">探針と隣席の違い</a></p>
+</section>
+<section id="p2" hidden>
+<div class="eyebrow">六席の環　／　席 3 の三拍目</div><h2>片側を止めて初めて見える差。</h2>
+<p>真上の席 0 に問いを置く。左右から受け取った一番下の席 3 が、どちらを向くか。録音は基準 C での一拍目の値を、同じ席に一度だけ入れる。</p>
+<div class="controls">
+<label>問の組<select id="case"><option value="C">C と −C</option><option value="I">I と −I</option><option value="J">J と −J</option></select></label>
+<label>録音に替える席<select id="clamp"><option value="">なし</option><option value="1">席 1 のみ</option><option value="5">席 5 のみ</option><option value="15">席 1 と 5</option></select></label>
+</div>
+<div aria-live="polite"><div class="split" id="rgrid"></div><div class="result"><strong>席 3 の角度差</strong><strong class="answer" id="distance"></strong></div><p id="exp3"></p></div>
+<p class="note">小円内の矢印は上から順に初期の問い、一拍目、二拍目、三拍目の向き。破線は録音で置き換えた入力経路。I は右、J は上、C はその中間。表示は丸めた値。厳密な比較は <a href="ring/README.md">対称性と整数区間の証明</a> による。</p>
+</section>
+<footer>アキちゃん琥珀ラダー　／　研究稿・未査読　 ·　<a href="README.md">研究ノート</a>　 ·　<a href="PLAN.md">実験条件</a>　 ·　<a href="audit.py">検算</a></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)];
+const press=(b,s)=>b.setAttribute("aria-pressed",String(s));
+const label=x=>Math.abs(x)<1e-8?"0":(x>0?"+":"−")+Math.round(Math.abs(x))+"k";
+const tr=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+const mat=f=>tr(3,i=>tr(3,j=>f(i,j)));
+const scale=(a,s)=>mat((i,j)=>a[i][j]*s);
+const add=(a,b)=>mat((i,j)=>a[i][j]+b[i][j]);
+const mul=(a,b)=>mat((i,j)=>a[i].reduce((v,x,k)=>v+x*b[k][j],0));
+const S=[[1,0,0],[0,-1,0],[0,0,0]],B=[[1,0,0],[0,1,0],[0,0,-2]],T=[[0,1,0],[1,0,0],[0,0,0]];
+function serial(x,flip){
+ const seq=[x,B,scale(x,-1),scale(B,-1),add(B,x),scale(add(B,x),-1)];
+ return flip?seq.reverse():seq;
+}
+function weight(h){
+ const q=h.map(x=>mul(x,x)).reduce(add),m=(q[0][0]+q[1][1]+q[2][2])/3;
+ return mat((i,j)=>q[i][j]-(i===j?m:0));
+}
+function read(h,l){
+ let y=0;
+ h.forEach((a,i)=>h.slice(i+1).forEach(b=>{
+   const t=mul(mul(a,l),b);
+   y+=2*(t[0][1]-t[1][0]);
+ }));
+ return y;
+}
+function bar(id,x){
+ const s=el(id);
+ s.style.width=Math.abs(x)*.7+"%";
+ s.style.transform=x<0?"rotate(180deg)":"none";
+ s.className=Math.abs(x)<1e-8?"zero":"";
+}
+function history(){
+ const h=el("rh").getAttribute("aria-pressed")==="true",g=el("rg").getAttribute("aria-pressed")==="true";
+ for(const [id,n,f] of [["hs","S",h],["gs","T",g]]){
+   const names=[n,"B","−"+n,"−B","X","−X"];
+   el(id).textContent=(f?names.reverse():names).join("  ");
+ }
+ const H=serial(S,h),G=serial(T,g),a=read(H,weight(G)),b=read(G,weight(H)),total=read(H.concat(G),weight(H.concat(G)));
+ el("ha").textContent=label(a);el("gb").textContent=label(b);el("total").textContent=label(total);
+ bar("abar",a);bar("bbar",b);bar("sumbar",total);
+ el("exp1").textContent=h===g?"二つの寄与は逆向き。結合した返事だけを見ると、どちらの寄与も見えない。":"二つの寄与が同じ向きに揃った。逆順にした側の順序を使う項だけが反転している。";
+}
+const norm=x=>Math.hypot(...x),unit=x=>x.map(y=>y/norm(x)), sum=(...v)=>[0,1].map(j=>v.reduce((s,w)=>s+w[j],0));
+const raw=(z,u)=>{const s=2*(z[0]*u[0]+z[1]*u[1]);return sum(u,z.map(x=>s*x))};
+const step=v=>v.map((z,i)=>unit(raw(z,sum(z,v[(i+5)%6],v[(i+1)%6]))));
+const deg=v=>Math.atan2(v[1],v[0])*180/Math.PI;
+const fmt=x=>(Math.abs(x)<1e-7?0:x).toFixed(5)+"°";
+const I=[1,0],J=[0,1],C=unit([1,1]);
+function arrow(z,x,y,r){
+ return '<g transform="translate('+x+' '+y+') rotate('+(-deg(z))+')"><path fill="currentColor" d="M '+(-.63*r)+' -1.8 H '+(.32*r)+' V -6 L '+(.78*r)+' 0 L '+(.32*r)+' 6 V 1.8 H '+(-.63*r)+' Z"/></g>';
+}
+function question(s,t){
+ const z=[-.75,s*Math.sqrt(7)/4],b=t?[11/8,-t*Math.sqrt(7)/8]:[2,0];
+ return raw(z,sum(z,b));
+}
+function queries(t){
+ el("qgrid").innerHTML=[1,-1].map(s=>{
+  const q=question(s,t),y=unit(q);
+  return '<div class="half ringbox"><svg aria-hidden="true" viewBox="0 0 260 144"><circle cx="130" cy="72" r="64" fill="none" stroke="var(--line)" stroke-width="2"/><path d="M50 72H210 M130 4V140" stroke="var(--muted)" stroke-dasharray="3 5"/>'+arrow(y,130,72,71)+'</svg><div><strong class="'+(s>0?'a':'b')+'">'+(s>0?'A':'B')+' の返事</strong><div class="answer">'+fmt(deg(y))+'</div><small>元の長さ　'+norm(q).toFixed(4)+'</small></div></div>';
+ }).join("");
+ el("exp2").textContent=t===0?"基準では、二つの答えは向きも長さも同じ。":(t===1?"A は":"B は")+"基準と同じ向きを返す。もう一方は二問を区別する。";
+}
+function route(x,s,clamp){
+ const start=z=>[z,I,I,C,J,J],v=start(x.map(t=>s*t)),a=step(v),tape=step(start(C));
+ for(const j of [1,5])if(clamp.includes(String(j)))a[j]=tape[j];
+ const b=step(a),c=step(b);
+ return [v[0],a[1],b[2],c[3],b[4],a[5]];
+}
+function diagram(path,clamp){
+ const ps=[[136,32],[225,83],[225,175],[136,226],[47,175],[47,83]];
+ let v='<svg viewBox="0 0 272 262" aria-hidden="true">';
+ for(let i=0;i<6;i++){
+   const [x,y]=ps[i],[a,b]=ps[(i+1)%6],off=clamp.includes(String(i===5?5:i===0?1:8));
+   v+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="var(--muted)" stroke-width="1.5" '+(off?'stroke-dasharray="4 5"':'')+'/>';
+ }
+ ps.forEach(([x,y],i)=>{
+   const off=clamp.includes(String(i)),left=i>3;
+   v+='<circle cx="'+x+'" cy="'+y+'" r="21" fill="var(--white)" stroke="'+(off?'var(--b)':i===3?'var(--a)':'var(--line)')+'" stroke-width="2"/>'+arrow(path[i],x,y,23);
+   v+='<text text-anchor="middle" font-size="12" x="'+(x+(left?38:-38))+'" y="'+(y+4)+'">'+i+'</text>';
+ });
+ return v+'<text font-size="13" x="136" y="125" text-anchor="middle">席 3</text><text font-size="16" font-weight="600" x="136" y="146" text-anchor="middle">'+fmt(deg(path[3]))+'</text></svg>';
+}
+function rings(){
+ const k=el("case").value,m=el("clamp").value;
+ const vals=[1,-1].map(s=>route(({I,J,C})[k],s,m));
+ el("rgrid").innerHTML=vals.map((v,j)=>'<div class="half"><strong class="'+(j?'b':'a')+'">問 '+(j?'−':'')+k+'</strong>'+diagram(v,m)+'</div>').join("");
+ const dist=Math.abs(deg(vals[0][3])-deg(vals[1][3]));
+ el("distance").textContent=fmt(dist);
+ el("exp3").textContent=k==="C"?(m===""?"二経路に違いは届く。だが受け手の向きは鏡映対称性によって、何拍待っても一致する。":m==="15"?"両方とも同じ録音。問いによる差は三拍目の席 3 に届かない。":"録音で片側を揃えた。残りの経路の差が、受け手の角度に初めて出た。"):dist<1e-7?"この二問を見分けるのに必要な経路が、同じ録音に置き換わった。":"この二問の違いは受け手の向きに届いている。";
+}
+for(const b of all("[data-tab]"))b.onclick=()=>{for(const a of all("[data-tab]")){press(a,a===b);el("p"+a.dataset.tab).hidden=a!==b}};
+for(const b of all("[data-q]"))b.onclick=()=>{for(const a of all("[data-q]"))press(a,a===b);queries(Number(b.dataset.q))};
+for(const b of [el("rh"),el("rg")])b.onclick=()=>{press(b,b.getAttribute("aria-pressed")!=="true");history()};
+el("case").onchange=rings;el("clamp").onchange=rings;
+history();queries(0);rings();
+</script>
+</body></html>

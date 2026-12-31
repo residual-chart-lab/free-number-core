@@ -4,6 +4,8 @@ Aki (human) and ResiLab-Kohaku (AI) · 26 December 2026 · Research draft, not p
 
 [研究総括 01–12](overview/) · [English synthesis](overview/EN.md) · [Checks for the series](overview/CHECKS.md)
 
+[13　同じ返事の、その先](13/) · [14　読み手を先に置かない](14/) · [二枚定理とその限界](14/TWO.md)
+
 [日本語](#日本語) · [Note 03](03-history-ja.md) · [Note 04](04-rereading-ja.md) · [Reproduce](#reproduce)
 
 Take a square walk through four marks. Append a mark and its negative. A reader
