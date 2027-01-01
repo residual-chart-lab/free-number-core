@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>問いが変わると、同じと読める履歴が変わる。｜HARIGANE 15</title>
+<style>
+:root{--ink:#102e40;--sub:#475f6b;--line:#c8d9d5;--teal:#00685e;--mint:#e0f3ed;--rust:#9d3b16;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f5f7f3;font:16px/1.8 system-ui,"Yu Gothic UI",sans-serif;line-break:strict}
+main{max-width:1130px;margin:auto;padding:18px clamp(13px,3.5vw,42px) 36px}
+header,footer,nav,.row,.controls,.split{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+header,footer,.split{justify-content:space-between}
+header,footer{font-size:14px;padding:4px 0 14px;border-bottom:1px solid var(--line)}
+footer{border:0;border-top:1px solid var(--line);margin-top:23px;padding-top:17px}
+a{color:var(--teal);text-underline-offset:4px}
+.tag{font:700 13px/1.6 var(--mono);letter-spacing:.08em;color:var(--teal)}
+header svg{vertical-align:middle;margin-right:9px}
+h1,h2,p{margin:0}
+h1{font:700 clamp(27px,4.3vw,43px)/1.46 "Yu Mincho","Hiragino Mincho ProN",serif;margin:22px 0 9px;letter-spacing:.01em}
+h1 span{display:inline-block}
+h2{font-size:clamp(18px,2.2vw,23px);line-height:1.5}
+.lead{margin-bottom:20px;max-width:50em}
+.fine{font-size:14px;line-height:1.7;color:var(--sub)}
+button{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #b4c9c5;border-radius:8px;padding:6px 13px;min-height:43px}
+button:hover{border-color:var(--teal)}
+button:focus-visible,a:focus-visible{outline:3px solid #d06736;outline-offset:3px}
+.panel{display:grid;grid-template-columns:1.93fr 1fr;background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden}
+.panel section{padding:clamp(15px,2.3vw,26px);min-width:0}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:13px 0}
+.controls button{font:600 19px/1.45 var(--mono);padding:7px 3px}
+.controls small{display:block;font:13px/1.6 var(--mono);color:var(--sub)}
+.controls button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.controls button[aria-pressed=true] small{color:#d4fff1}
+.grid{display:grid;grid-template-columns:48px repeat(10,minmax(0,1fr));gap:4px;text-align:center;align-items:center;margin-top:5px;font:600 19px var(--mono)}
+.grid b{font:500 14px system-ui;text-align:left;color:var(--sub)}
+.grid span,.grid button{padding:0;display:grid;place-items:center;border-radius:6px;min-height:43px}
+#labels{font-size:13px;color:var(--sub);margin-top:17px}
+#labels span{min-height:21px}
+#labels .picked{color:var(--teal);text-decoration:underline 2px;text-underline-offset:4px}
+#ref span{background:#f3f6f5;color:#536976}
+#ref .picked,#edit .picked{color:var(--teal);background:var(--mint);border-color:#76b4a5}
+#edit button{font:600 21px var(--mono)}
+#edit button.diff{color:var(--rust);box-shadow:inset 0 -3px #bf572c}
+#edit button.picked.diff{background:#fff0e6;border-color:#c87043}
+.tools{margin:14px 0 8px;gap:6px 12px}
+.tools button{border:0;border-bottom:1px solid var(--line);font-size:14px;border-radius:0;padding:4px 0;min-height:36px;color:var(--teal)}
+.answer{background:var(--ink);color:white}
+.answer .tag{color:#8ee9ce}
+.answer h2{margin:8px 0 15px;color:#a2f8db}
+.answer h2.hot{color:#ffbc97}
+.out{display:grid;grid-template-columns:44px 1fr 1fr 1fr;align-items:center;gap:5px;font:600 clamp(16px,2vw,22px)/1.6 var(--mono);margin-bottom:7px;text-align:center}
+.out b{font:400 14px system-ui;text-align:left;color:#cee3e7}
+.out span{background:#22455b;border-radius:6px;padding:5px 0}
+.out .hot{color:#ffbc97;background:#4e3e3e}
+#slots{font-size:13px;color:#c7dbe4}
+#slots span{background:none;padding:0}
+#why{border-top:1px solid #406070;margin-top:16px;padding-top:14px;font-size:15px}
+.under{margin:11px 0 21px}
+.budget{border-top:1px solid var(--line);padding-top:19px;display:grid;grid-template-columns:1fr 1fr;gap:18px 30px}
+.budget h2{margin:6px 0 9px}
+.budget p{margin-top:9px}
+.cost{align-self:start;background:white;padding:14px 17px;border-radius:13px;border:1px solid var(--line)}
+.cost .controls{margin:8px 0 10px}
+.cost .controls button{font-size:15px}
+.cost .controls strong{font-size:20px}
+#groups{font:600 16px/1.6 var(--mono);color:var(--teal)}
+#costNote{font-size:14px;margin-top:3px}
+@media(max-width:860px){.panel{grid-template-columns:1fr}.answer{display:grid;grid-template-columns:1fr 1.2fr;gap:0 18px;align-items:center}.output{grid-area:1/2/3/3}.answer h2{margin-bottom:0}#why{border:0;margin:0;padding-top:4px}.budget{grid-template-columns:1fr}.cost{max-width:570px}}
+@media(max-width:590px){body{font-size:15px}.tag{font-size:12px}h1{margin:16px 0 8px}header nav{gap:13px}.grid{gap:3px;grid-template-columns:34px repeat(10,minmax(0,1fr));font-size:17px}.grid b{font-size:13px}#edit button{font-size:18px}.panel section{padding:15px 11px}.answer{display:block}.answer h2{margin:3px 0 7px}.controls{gap:5px}.controls small{font-size:12px}.lead{margin-bottom:14px}.out{font-size:18px}.out span{padding:2px 0}.cost{padding:13px 11px}.tools{gap:6px 12px;margin-top:8px}.fine{font-size:13px}}
+@media(max-width:420px){.controls small{font-size:11px;word-spacing:-.28em}.controls strong{word-spacing:normal}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="tag"><svg width="36" height="18" viewBox="0 0 36 18" aria-hidden="true"><path d="M1 4H16L20 14H35M1 14H16L20 4H35" fill="none" stroke="currentColor" stroke-width="2"/></svg>RESILAB / HARIGANE 15</span><nav><a href="README.md">総括</a><a href="FINITE.md">十区画の証明</a><a href="six.html">六枚の実験 →</a></nav></header>
+<h1><span>問いが変わると、</span><span>同じと読める履歴が変わる。</span></h1>
+<p class="lead">二つの履歴は、第6区画だけ順序が違う。履歴をそのままに、問いを B から T に切り替えてみよう。</p>
+<noscript>操作には JavaScript が必要です。初期例では B で二つの返事が一致し、T では第三成分だけが変わります。</noscript>
+<div class="panel">
+<section>
+  <h2>どの条件で読む？</h2>
+  <div class="controls" aria-label="問いと読み取る区画の番号">
+    <button data-q="B">B<small>1 · 2 · 3</small></button>
+    <button data-q="T">T<small>4 · 5 · 6</small></button>
+    <button data-q="J">J<small>7 · 6 · 8</small></button>
+    <button data-q="K">K<small>6 · 9 · 10</small></button>
+  </div>
+  <p class="fine">問いの下の三つの番号が、返事を読む順。使う区画の番号に緑の下線が付く。</p>
+  <div class="grid" id="labels"><b>区画</b></div>
+  <div class="grid" id="ref"><b>基準</b></div>
+  <div class="grid" id="edit"><b>比較</b>
+    <button data-i="1">+</button><button data-i="2">+</button><button data-i="3">+</button><button data-i="4">+</button><button data-i="5">+</button><button data-i="6">−</button><button data-i="7">+</button><button data-i="8">+</button><button data-i="9">+</button><button data-i="10">+</button>
+  </div>
+  <div class="row tools"><button id="adopt">比較を基準に写す</button><button id="reset">最初の例に戻す</button></div>
+  <p class="fine">比較の ± を押すと、その区画の印の順序が反転する。基準と異なるボタンには橙の下線が付く。</p>
+</section>
+<section class="answer" aria-live="polite" aria-atomic="true">
+  <div><div class="tag" id="query"></div><h2 id="verdict"></h2></div>
+  <div class="output">
+    <div class="out" id="slots"></div>
+    <div class="out" id="first"></div>
+    <div class="out" id="second"></div>
+  </div>
+  <p id="why"></p>
+</section>
+</div>
+<p class="under fine">十区画の順序の組合せは 2¹⁰ = 1,024 通り。一つの問いが読むのは三区画で、返事は 8 通り。同じ返事をする履歴は毎回 128 通りある。第6区画は T・J・K の三つに共通し、返事の中の位置が変わる。</p>
+<p class="under fine">この図は、96 枚の履歴に 6 枚の問いを加えたときの返事を、<a href="FINITE.md">十区画の式</a>で直接計算している。問いの切り替えは同じ履歴からの別試行。問い同士を積み重ねる操作は行わない。</p>
+<section class="budget">
+  <div>
+    <div class="tag">通信の実験</div>
+    <h2>問いをどこまで相手に知らせるか</h2>
+    <p>こちらは問いを知り、相手は履歴を持つ。こちらが合図を一度送り、相手が一度だけ返す。どの履歴と問いの組でも正答するには、返事に最低何ビット必要だろう。</p>
+    <p class="fine">同じ合図にまとめた問いは、どれを選んだか相手に分からない。その組で使う区画を全部返せば足りる。各区画の ± は独立なので、どの組にもその区画数ぶんが必要になる。例では最も長い返事を最短にした。合図の費用は別に数える。</p>
+  </div>
+  <div class="cost">
+    <div class="fine">合図の種類を選ぶ　／　下段は返事の最小ビット数</div>
+    <div class="controls" aria-label="使える合図の種類">
+      <button data-m="1">1 種<small><strong>10</strong> bit</small></button>
+      <button data-m="2">2 種<small><strong>6</strong> bit</small></button>
+      <button data-m="3">3 種<small><strong>5</strong> bit</small></button>
+      <button data-m="4">4 種<small><strong>3</strong> bit</small></button>
+    </div>
+    <p id="groups"></p><p id="costNote" aria-live="polite"></p>
+  </div>
+</section>
+<footer><span class="fine">アキ × ResiLab 琥珀　／　研究稿・未査読</span><nav><a href="FINITE.md">式と証明</a><a href="six.html">六枚の実験</a></nav></footer>
+</main>
+<script>
+"use strict";
+const mask={B:[1,2,3],T:[4,5,6],J:[7,6,8],K:[6,9,10]};
+const sets=[["BTJK"],["BT","JK"],["B","TJ","K"],["B","T","J","K"]];
+const byId=x=>document.getElementById(x);
+const buttons=Array.from(document.querySelectorAll("[data-i]"));
+const qs=Array.from(document.querySelectorAll("[data-q]"));
+const ms=Array.from(document.querySelectorAll("[data-m]"));
+const read=(h,q)=>mask[q].map(i=>h[i-1]*64);
+const signed=n=>n<0?"−64":"+64";
+const union=g=>new Set(Array.from(g).flatMap(q=>mask[q]));
+let ref,edit,q;
+function reset(){
+  ref=Array(10).fill(1);
+  edit=ref.slice();edit[5]=-1;q="B";
+  render();
+}
+function render(){
+  const on=mask[q],diff=[],hit=[];
+  const cell=(x,i)=>'<span class="'+(on.includes(i+1)?"picked":"")+'">'+x+'</span>';
+  byId("labels").innerHTML="<b>区画</b>"+ref.map((_,i)=>cell(i+1,i)).join("");
+  byId("ref").innerHTML="<b>基準</b>"+ref.map((v,i)=>cell(v<0?"−":"+",i)).join("");
+  qs.forEach(b=>b.setAttribute("aria-pressed",String(q===b.dataset.q)));
+  buttons.forEach((b,i)=>{
+    const use=on.includes(i+1),different=edit[i]!==ref[i];
+    if(different){diff.push(i+1);if(use)hit.push(i+1)}
+    b.textContent=edit[i]<0?"−":"+";
+    b.className=(use?"picked ":"")+(different?"diff":"");
+    b.setAttribute("aria-label","第"+(i+1)+"区画の順序を反転。現在"+(edit[i]<0?"逆順":"正順")+(use?"、選択中の問いで使用":""));
+    b.setAttribute("aria-pressed",String(edit[i]<0));
+  });
+  const a=read(ref,q),b=read(edit,q);
+  function output(id,label,list){
+    byId(id).innerHTML="<b>"+label+"</b>"+list.map((v,i)=>'<span class="'+(a[i]!==b[i]?"hot":"")+'">'+v+'</span>').join("");
+  }
+  byId("query").textContent="条件 "+q+"　／　三成分の返事";
+  output("slots","区画",on);output("first","基準",a.map(signed));output("second","比較",b.map(signed));
+  byId("verdict").textContent=hit.length?"返事が分かれる":"同じ返事になる";
+  byId("verdict").className=hit.length?"hot":"";
+  byId("why").textContent=!diff.length?"二列は同じ。比較の ± を一つ反転して、どの問いに差が出るか試してみよう。":
+    !hit.length?"順序の違う "+diff.length+" 区画を、この問いは一つも読まない。":
+    "違う "+diff.length+" 区画のうち "+hit.length+" 区画を読む。第"+hit.join("・第")+"区画の順序が返事に現れた。";
+}
+function budget(n){
+  const groups=sets[n-1],sizes=groups.map(g=>union(g).size);
+  ms.forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.m)===n)));
+  byId("groups").textContent=groups.map(g=>"〔"+Array.from(g).join("·")+"〕").join(" ");
+  byId("costNote").textContent="合図ごとに必要な区画は "+sizes.join("、")+" 個。最大 "+Math.max(...sizes)+" ビット。"+
+    ["問いを知らせられず、十区画すべてが要る。","T・J・K をまとめると7区画。B と T、J と K に分ければ6区画で済む。","T と J は第6区画を共有する。二つ合わせて5区画。","どの問いか伝わるので、三区画だけ返せばよい。"][n-1];
+}
+buttons.forEach((b,i)=>b.onclick=()=>{edit[i]*=-1;render()});
+qs.forEach(b=>b.onclick=()=>{q=b.dataset.q;render()});
+ms.forEach(b=>b.onclick=()=>budget(Number(b.dataset.m)));
+byId("adopt").onclick=()=>{ref=edit.slice();render()};
+byId("reset").onclick=reset;
+reset();budget(3);
+</script>
+</body>
+</html>

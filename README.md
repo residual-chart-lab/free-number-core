@@ -63,6 +63,10 @@ This research draft is separate from the archived Ladder v1.0.0.
 
 [直接アクセスの実験と証明](research/aki-ladder/direct/) · [一次監査と追補](research/aki-ladder/direct/FOLLOWUP.md) · [Reproduce the checks](research/aki-ladder/direct/audit.py)
 
+## HARIGANE 15–16 · Who determines the direction?
+
+[15 · How a question fixes distinctions](research/harigane-2026-12-26/15/) · [16 · Axis and sign](research/harigane-2026-12-26/16/) · [Next question · Tracing direction (JA)](research/harigane-2026-12-26/SILVER.md)
+
 ## HARIGANE 13–14 · Which gaps can a reader tell apart?
 
 [13　同じ返事の、その先](research/harigane-2026-12-26/13/) · [14　読み手を先に置かない](research/harigane-2026-12-26/14/) · [二枚定理とその限界](research/harigane-2026-12-26/14/TWO.md)

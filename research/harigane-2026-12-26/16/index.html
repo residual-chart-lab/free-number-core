@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>軸を選べても、矢印の向きは決まらない。｜HARIGANE 16</title>
+<style>
+:root{--ink:#102e40;--sub:#475f6b;--line:#c8d9d5;--teal:#00685e;--a:#8ee9ce;--b:#ffb38b;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f3;color:var(--ink);font:16px/1.75 system-ui,"Yu Gothic UI",sans-serif;line-break:strict}
+main{max-width:1040px;margin:auto;padding:18px clamp(14px,4vw,42px) 34px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header,footer{font-size:14px;border-bottom:1px solid var(--line);padding-bottom:12px}
+a{color:var(--teal);text-underline-offset:4px}
+.tag{font:700 13px/1.5 var(--mono);color:var(--teal);letter-spacing:.09em}
+h1,h2,p{margin:0}
+h1{font:700 clamp(26px,4.05vw,42px)/1.5 "Yu Mincho","Hiragino Mincho ProN",serif;margin:19px 0 6px}
+h1 span{display:inline-block}
+h2{font-size:18px;line-height:1.5}
+.lead{margin-bottom:17px}.fine{font-size:14px;color:var(--sub)}
+.board{display:grid;grid-template-columns:1.2fr 1fr;background:white;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+section{min-width:0;padding:clamp(17px,2.6vw,28px)}
+.view{background:var(--ink);color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
+.values{display:grid;grid-template-columns:1fr 1fr;width:100%;text-align:center}
+.values>div+div{border-left:1px solid #456575}
+.values span{font-size:14px}
+.values b{display:block;font:600 clamp(30px,4.2vw,43px)/1.25 var(--mono);color:var(--a)}
+#other{color:var(--b)}
+.view svg{display:block;width:100%;height:clamp(208px,28vw,274px)}
+.view p{font-size:13px;line-height:1.6;color:#cce0e7;text-align:center}
+.options{display:grid;gap:8px;grid-template-columns:repeat(3,1fr);margin:9px 0 16px}
+.options.two{grid-template-columns:1fr 1fr;margin-bottom:11px}
+button{min-height:44px;font:600 16px system-ui;color:inherit;background:white;border:1px solid #acc6c1;border-radius:8px;padding:8px 4px;cursor:pointer}
+button small{font:400 13px system-ui;display:block;padding-top:3px}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+button:hover{border-color:var(--teal)}button:focus-visible,a:focus-visible{outline:3px solid #d06736;outline-offset:3px}
+.matrix{display:flex;gap:14px;align-items:center;padding:10px 13px;background:#eef5f1;border-radius:9px}
+#grid{display:grid;grid-template-columns:repeat(3,27px);justify-items:center;font:500 16px/1.45 var(--mono);border-inline:2px solid #648980}
+#grid .active{color:#984017;font-weight:800}
+.matrix p{font-size:14px}
+.matrix b{white-space:nowrap}
+#reveal{width:100%;margin-top:14px;color:var(--teal);border-color:var(--teal);font-size:15px}
+#key{margin-top:7px;line-height:1.6;font-size:14px}
+.caption{margin:17px 0}
+details{border-block:1px solid var(--line);padding:10px 0}
+summary{color:var(--teal);cursor:pointer;font-weight:600;padding:4px 0}
+details p{font-size:15px;margin:9px 0}
+.math{background:white;border-left:3px solid var(--teal);padding:10px 12px;font:18px/1.5 Georgia,serif}
+footer{margin-top:15px;border:0;font-size:13px;color:var(--sub)}
+@media(max-width:720px){
+  .board{grid-template-columns:1fr}.view{display:grid;grid-template-columns:1.1fr 1fr;gap:3px}
+  .view svg{height:clamp(157px,39vw,196px);grid-area:1/1/2/2}
+  .view p{grid-column:1/3;font-size:12px}
+  .values{grid-template-columns:1fr;gap:7px}.values>div+div{border:0;border-top:1px solid #456575;padding-top:6px}
+  .values b{font-size:27px}.values span{font-size:13px}
+  section{padding:13px}.options{margin:6px 0 10px}.lead{font-size:15px;margin-bottom:12px}
+  h1{margin:13px 0 5px}h2{font-size:16px}body{font-size:15px}.tag{font-size:12px}.matrix{padding:8px;gap:9px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span class="tag">RESILAB　/　HARIGANE 16</span><a href="README.md">研究稿を読む →</a></header>
+<h1><span>軸を選べても、</span><span>矢印の向きは決まらない。</span></h1>
+<p class="lead">同じ三枚の印を、片方は逆順に読む。返事はどちらもゼロ。そこに同じ一枚 X を足すと、どうなるか。</p>
+<noscript>操作には JavaScript が必要です。初期の条件では、正順で +8k、逆順で −8k が出ます。</noscript>
+<div class="board">
+<section class="view">
+  <div class="values" aria-live="polite" aria-atomic="true">
+    <div><span id="first"></span><b id="answer"></b></div>
+    <div><span id="second"></span><b id="other"></b></div>
+  </div>
+  <svg viewBox="0 0 300 256" role="img" id="diagram" aria-label="同じ軸に沿って逆を向く二つの矢印">
+    <defs>
+      <marker id="a" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#8ee9ce"/></marker>
+      <marker id="b" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffb38b"/></marker>
+    </defs>
+    <circle cx="150" cy="128" r="94" fill="none" stroke="#3f6070" stroke-dasharray="3 5"/>
+    <path d="M150 34V222M69 175L231 81M69 81L231 175" stroke="#73929d" stroke-width="1.5"/>
+    <g fill="#def0f4" text-anchor="middle" font-family="monospace" font-size="17">
+      <text x="150" y="21">+k</text><text x="150" y="247">−k</text>
+      <text x="44" y="192">+i</text><text x="256" y="74">−i</text>
+      <text x="256" y="192">+j</text><text x="44" y="74">−j</text>
+    </g>
+    <line id="arrowA" x1="150" y1="128" stroke="#8ee9ce" stroke-width="4.5" marker-end="url(#a)"/>
+    <line id="arrowB" x1="150" y1="128" stroke="#ffb38b" stroke-width="4.5" marker-end="url(#b)"/>
+    <circle cx="150" cy="128" r="5" fill="white"/>
+  </svg>
+  <p>三軸の投影図。緑は履歴①、橙は履歴②。長さはともに 8。</p>
+</section>
+<section>
+  <h2>1　面を選ぶ</h2>
+  <div class="options" aria-label="面と対応する軸">
+    <button data-axis="0">i 軸<small>2・3 面</small></button>
+    <button data-axis="1">j 軸<small>1・3 面</small></button>
+    <button data-axis="2">k 軸<small>1・2 面</small></button>
+  </div>
+  <h2>2　面の中で置き方を選ぶ</h2>
+  <div class="options two" aria-label="非対角成分の符号">
+    <button data-sign="1">＋1</button><button data-sign="-1">−1</button>
+  </div>
+  <div class="matrix"><b>X =</b><div id="grid"></div><p id="sense"></p></div>
+  <button id="reveal" aria-expanded="false" aria-controls="key">二つの履歴の順を明かす</button>
+  <p id="key" hidden>① 正順　S → B−S → −B<br>② 逆順　−B → B−S → S</p>
+</section>
+</div>
+<p class="caption"><b>軸を替えると二本が一緒に移る。</b> 置き方の符号を替えると、二本が入れ替わる。同じ X を足しても、履歴の順を知らなければ、どちらの矢印が自分の答えかは決まらない。</p>
+<details>
+<summary>六つの条件と計算式を見る</summary>
+<p>S = diag(1, −1, 0)、B = diag(1, 1, −2)。三枚の和はゼロなので、最後に一枚を加えても順序の記録 ρ は変わらない。三枚を逆順にすると、ρ の符号は反転する。</p>
+<p>選んだ面の二つの対角成分を 1、対称な二つの非対角成分をともに +1 または −1 とし、残りの軸の対角成分を −2 とする。他はすべてゼロ。どの条件でも X の固有値は −2、0、2 だ。</p>
+<p class="math">Y = 4σ ( (X²)<sub>23</sub>, (X²)<sub>13</sub>, (X²)<sub>12</sub> )</p>
+<p>σ は正順で +1、逆順で −1。X² の三つの成分のうち、選んだ面に対応する一つだけが +2 または −2 になる。この図は二つの履歴と六つの条件での計算例。</p>
+</details>
+<footer><span>アキ × ResiLab 琥珀　／　研究稿・未査読</span><span>計算はこのページ内で完結します。</span></footer>
+</main>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const axes=Array.from(document.querySelectorAll("[data-axis]"));
+const signs=Array.from(document.querySelectorAll("[data-sign]"));
+const pairs=[[1,2],[0,2],[0,1]],directions=[[-81,47],[81,47],[0,-94]];
+function model(axis,sign){
+  const [u,v]=pairs[axis];
+  const X=[[1,0,0],[0,1,0],[0,0,1]];
+  X[axis][axis]=-2;
+  X[u][v]=X[v][u]=sign;
+  const square=(i,j)=>X[i].reduce((s,x,k)=>s+x*X[k][j],0);
+  const Y=pairs.map(([i,j])=>4*square(i,j));
+  return {X,Y};
+}
+let axis=2,sign=1,visible=false;
+function render(){
+  const {X,Y}=model(axis,sign);
+  axes.forEach(el=>el.setAttribute("aria-pressed",String(Number(el.dataset.axis)===axis)));
+  signs.forEach(el=>el.setAttribute("aria-pressed",String(Number(el.dataset.sign)===sign)));
+  get("grid").innerHTML=X.flatMap((row,i)=>row.map((x,j)=>
+    '<span class="'+(i!==j&&x?"active":"")+'">'+String(x).replace("-","−")+'</span>')).join("");
+  const fmt=n=>(n>0?"+":"−")+Math.abs(n)+"ijk"[axis];
+  get("first").textContent="履歴①"+(visible?"　正順":"");
+  get("second").textContent="履歴②"+(visible?"　逆順":"");
+  get("answer").textContent=fmt(Y[axis]);
+  get("other").textContent=fmt(-Y[axis]);
+  get("diagram").setAttribute("aria-label","履歴① "+fmt(Y[axis])+"、履歴② "+fmt(-Y[axis]));
+  const [x,y]=directions[axis];
+  for(const [id,d] of [["arrowA",1],["arrowB",-1]]){
+    const s=d*Math.sign(Y[axis]);
+    get(id).setAttribute("x2",String(150+s*x));
+    get(id).setAttribute("y2",String(128+s*y));
+  }
+  get("sense").textContent="軸は "+ "ijk"[axis]+"。非対角の二か所を "+(sign>0?"+1":"−1")+" にした。";
+  get("key").hidden=!visible;
+  get("reveal").setAttribute("aria-expanded",String(visible));
+  get("reveal").textContent=visible?"順を伏せる":"二つの履歴の順を明かす";
+}
+axes.forEach(el=>el.onclick=()=>{axis=Number(el.dataset.axis);render()});
+signs.forEach(el=>el.onclick=()=>{sign=Number(el.dataset.sign);render()});
+get("reveal").onclick=()=>{visible=!visible;render()};
+render();
+</script>
+</body>
+</html>
