@@ -1,0 +1,128 @@
+{
+  "python": "CPython 3.14.3",
+  "seed": 20270101,
+  "build_samples": 3,
+  "query_samples": 101,
+  "statistic": "median wall clock nanoseconds per call",
+  "rows": [
+    {
+      "n": 1024,
+      "s": 8,
+      "pairs": 28,
+      "steps": 28644,
+      "rank_payload_bytes": 229376,
+      "build_ns": 21189700,
+      "query_ns": {
+        "M1": 54700,
+        "energy": 54000,
+        "locate": 493100
+      },
+      "search_histograms": 10,
+      "M1": 3038,
+      "support_status": "detected_on_support",
+      "first_gap": 1
+    },
+    {
+      "n": 4096,
+      "s": 8,
+      "pairs": 28,
+      "steps": 114660,
+      "rank_payload_bytes": 917504,
+      "build_ns": 89282600,
+      "query_ns": {
+        "M1": 86100,
+        "energy": 96000,
+        "locate": 1087900
+      },
+      "search_histograms": 12,
+      "M1": 12230,
+      "support_status": "detected_on_support",
+      "first_gap": 1
+    },
+    {
+      "n": 16384,
+      "s": 8,
+      "pairs": 28,
+      "steps": 458724,
+      "rank_payload_bytes": 3670016,
+      "build_ns": 295980700,
+      "query_ns": {
+        "M1": 45200,
+        "energy": 48900,
+        "locate": 647900
+      },
+      "search_histograms": 14,
+      "M1": 49602,
+      "support_status": "detected_on_support",
+      "first_gap": 1
+    },
+    {
+      "n": 65536,
+      "s": 8,
+      "pairs": 28,
+      "steps": 1834980,
+      "rank_payload_bytes": 14680064,
+      "build_ns": 1165786200,
+      "query_ns": {
+        "M1": 45800,
+        "energy": 49400,
+        "locate": 730000
+      },
+      "search_histograms": 16,
+      "M1": 196276,
+      "support_status": "detected_on_support",
+      "first_gap": 1
+    },
+    {
+      "n": 4096,
+      "s": 4,
+      "pairs": 6,
+      "steps": 24570,
+      "rank_payload_bytes": 196608,
+      "build_ns": 30877900,
+      "query_ns": {
+        "M1": 12800,
+        "energy": 14600,
+        "locate": 221300
+      },
+      "search_histograms": 12,
+      "M1": 6074,
+      "support_status": "detected_on_support",
+      "first_gap": 1
+    },
+    {
+      "n": 4096,
+      "s": 16,
+      "pairs": 120,
+      "steps": 491400,
+      "rank_payload_bytes": 3932160,
+      "build_ns": 201454400,
+      "query_ns": {
+        "M1": 168700,
+        "energy": 175100,
+        "locate": 1929600
+      },
+      "search_histograms": 12,
+      "M1": 24472,
+      "support_status": "detected_on_support",
+      "first_gap": 1
+    },
+    {
+      "n": 4096,
+      "s": 32,
+      "pairs": 496,
+      "steps": 2031120,
+      "rank_payload_bytes": 16252928,
+      "build_ns": 620006000,
+      "query_ns": {
+        "M1": 663700,
+        "energy": 674900,
+        "locate": 7558400
+      },
+      "search_histograms": 12,
+      "M1": 48900,
+      "support_status": "detected_on_support",
+      "first_gap": 1
+    }
+  ]
+}

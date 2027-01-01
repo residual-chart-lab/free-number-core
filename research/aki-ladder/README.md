@@ -11,6 +11,12 @@ Residual Chart Lab 名義で公開したアキと琥珀の共同研究。数学�
 - [必要な方向数](releases/v1.0.0/directions/DIRECTIONS.md) · [観測を失ったときの次元](releases/v1.0.0/directions/LOSS.md)
 - [61回の再現手順と具体例](releases/v1.0.0/directions/) · [証明群と有限例のLean検証](releases/v1.0.0/proofs/)
 
+## 直接アクセス　2027年1月1日
+
+最小本数で差が見える配置が $2^{10^{12}}$ 通りあるとき、指定した配置の中の一本だけを読めるか。同じ因子の反復では、短い分数で指定した順位から必要な桁を計算できる。どの隙間が選ばれ、どんな応答が返るかは入力に依存する。
+
+[研究稿・二つの操作実験](direct/) · [順位の式と証明](direct/DIGIT.md) · [一次監査と索引の記憶量の下限](direct/FOLLOWUP.md) · [再現用コード](direct/audit.py)
+
 ## 初稿　アキちゃんラダー　挿入深度とスピンの全長分類
 
 アキ × ResiLab-Kohaku（琥珀）　2026年12月29〜30日　数学研究稿 v1　外部査読前

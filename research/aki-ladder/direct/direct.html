@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二つの隙間を探す｜アキちゃん琥珀ラダー</title>
+<style>
+:root{--ink:#112e43;--paper:#f5f6f1;--sub:#466070;--teal:#006c60;--line:#cedcd8;--mist:#e0f3ec;--copper:#a23f1a;--mint:#82e7c6;--peach:#ffbd87;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 system-ui,"Yu Gothic UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:22px clamp(14px,4vw,42px) 42px}header,nav,.split,.line,.row{display:flex;align-items:center;flex-wrap:wrap;gap:9px 16px}header,.split{justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}nav,a,.small{font-size:14px}a{color:var(--teal);text-underline-offset:4px}small,.small{color:var(--sub);line-height:1.7}
+.eyebrow{font:700 12px/1.5 var(--mono);letter-spacing:.09em;color:var(--teal)}h1,h2,h3,p{margin:0}h1{font:700 clamp(29px,4.9vw,51px)/1.42 "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.02em;margin:26px 0 7px}
+h2{font-size:clamp(21px,2.8vw,25px);line-height:1.5;margin:4px 0 10px}p{margin:6px 0 12px;max-width:50em}
+button,input{font:inherit;color:inherit;min-width:0}button{padding:7px 13px;border:1px solid #aac1be;background:#fff;border-radius:8px;line-height:1.45;min-height:40px;font-size:14px;cursor:pointer}button:disabled{opacity:.4;cursor:default}button:not(:disabled):hover{border-color:var(--teal)}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #cc6126;outline-offset:3px}
+.panel{margin:21px 0 13px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white}.pad{padding:clamp(14px,2.5vw,25px)}
+.eq{font:bold 21px/1.6 Georgia,"Times New Roman",serif;letter-spacing:.035em;overflow-wrap:anywhere}.eq sup{font-size:67%;color:var(--teal)}.row{gap:6px}.runs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.runs label{font-size:13px;color:var(--sub);display:block}.runs input{width:100%;display:block;padding:9px 11px;border:1px solid #b2c9c6;background:#f8fbfa;border-radius:7px;font:18px/1.4 var(--mono);color:var(--ink);margin-top:3px}
+.runs input[aria-invalid=true]{border-color:var(--copper)}#warn{color:var(--copper);font-size:14px}
+.dark{color:#fff;background:var(--ink);padding:clamp(18px,3vw,30px)}.dark .eyebrow{color:var(--mint)}.dark .small{color:#c5d6dd}.dark .number{font:600 clamp(21px,3.1vw,32px)/1.4 var(--mono);letter-spacing:-.045em;overflow-wrap:anywhere}
+#length{color:white}.metrics{display:flex;flex-wrap:wrap;align-items:center;gap:5px 25px;font-size:14px;color:#dae8ec}.metrics strong{font-size:21px;color:#fff}
+.ruler{position:relative;height:80px;margin:0 16px}.ruler:before{content:"";height:2px;background:#72909f;position:absolute;top:39px;width:100%}.ticks{position:absolute;top:34px;left:0;height:12px;width:100%;background:repeating-linear-gradient(90deg,#7897a9 0 1px,transparent 1px 5%);border-right:1px solid #7897a9}
+.pin{position:absolute;top:13px;left:0;color:var(--mint);width:0;border-left:2px solid currentColor;height:27px}.pin b,.tag{background:var(--mint);color:var(--ink);display:inline-grid;place-items:center;width:25px;height:25px;font:700 15px/1 var(--mono);border-radius:50%}.pin b{position:absolute;top:-9px;left:-13px}.pin.right{top:40px;color:var(--peach)}.pin.right b{top:12px;background:var(--peach)}.tag.right{background:var(--peach)}
+.coords{display:grid;grid-template-columns:1fr 1fr;gap:10px}.coords>div{padding:11px 15px;background:#1f4359;border-radius:9px;min-width:0}.coords .number{font-size:clamp(19px,2.5vw,25px);color:var(--mint)}.coords .right .number{color:var(--peach)}
+.coords .line{gap:7px}.dark p{margin:12px 0 0}
+section,footer{border-top:1px solid var(--line);padding-top:23px;margin-top:26px}.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(15px,3vw,32px);align-items:center}.grid>*{min-width:0}
+table{border-collapse:separate;border-spacing:4px;width:100%;table-layout:fixed}th{font-size:14px;color:var(--sub);font-weight:500}td{padding:0}td button{width:100%;font:600 18px/1.2 var(--mono);padding:0 2px;border-radius:7px;background:#eef2f2;color:#56707e;border:1px solid transparent;min-height:46px}td button.hit{background:var(--mist);color:var(--teal)}td button[aria-pressed=true]{background:var(--ink);color:white;box-shadow:inset 0 -4px var(--peach)}
+#result{font:700 clamp(28px,4.5vw,39px)/1.45 var(--mono);color:var(--teal)}.badge{border-block:1px solid var(--line);margin:10px 0;padding:9px 0}#evaluation{min-height:4.6em;font-size:15px}.bar{background:var(--mist);padding:13px 17px;border-left:3px solid var(--teal);font-size:15px;margin-top:14px}
+#slider{width:100%;accent-color:var(--teal);height:26px;margin:12px 0 5px;cursor:pointer}.log{font:600 clamp(15px,2vw,19px)/1.55 var(--mono);overflow-wrap:anywhere;color:var(--teal)}.values{font:600 17px/1.65 var(--mono);color:var(--teal);overflow-wrap:anywhere}details{border-top:1px solid var(--line);padding-top:13px;margin-top:15px}summary{cursor:pointer;color:var(--teal);font-weight:600}.formula{font:19px/1.8 Georgia,serif;overflow-wrap:anywhere}.nowrap{display:inline-block}footer{color:var(--sub);font-size:14px}footer p{margin-bottom:6px}.timeline{max-width:none}
+@media(max-width:740px){main{padding-top:14px}.grid{grid-template-columns:1fr}.eq{font-size:18px}.runs{gap:7px}.runs input{font-size:15px;padding:8px 6px}#evaluation{min-height:auto}.metrics{gap:7px 12px}.metrics strong{font-size:18px}td button{font-size:16px}.coords{grid-template-columns:1fr}.coords>div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 10px;padding:9px}.coords .number{font-size:18px}.dark{padding:16px 14px}}
+@media(max-width:615px){.runs{grid-template-columns:1fr}.runs label{display:grid;grid-template-columns:90px 1fr;align-items:center}.runs input{margin:0;font-size:16px;padding:6px 8px}h1{font-size:28px}.eyebrow{font-size:11px}body{font-size:15px}.small{font-size:13px}.metrics{gap:3px 14px}.row button{padding:6px 9px}.ruler{height:71px}.panel{margin-top:14px}td button{min-height:42px}th{font-size:13px}#length{font-size:20px}}
+@media(max-width:510px){h1 span{display:block}.eq{font-size:clamp(13px,4vw,17px)}}
+</style>
+</head>
+<body>
+<main>
+<header><b class="eyebrow">RESILAB　/　AKI–KOHAKU LADDER</b><nav><a href="digit.html">一兆本から一本へ →</a><a href="README.md">研究ノート</a><a href="THEORY.md">式と証明</a></nav></header>
+<h1>一兆文字から、<span>二つの隙間へ。</span></h1>
+<p>二か所に同時に探針を入れると、初めて応答が現れる。その二か所を、長い語を展開せずに探そう。</p>
+<noscript>この実験には JavaScript が必要です。</noscript>
+<div class="panel">
+<div class="pad">
+<div class="split">
+<div class="eq" aria-label="i を A 個、ii 引く jj、k を B 個、ii 引く jj、j を C 個">i<sup>A</sup> ⊗ (ii − jj) ⊗ k<sup>B</sup> ⊗ (ii − jj) ⊗ j<sup>C</sup></div>
+<div class="row"><button id="tiny">5文字で試す</button><button id="big">一兆文字に戻す</button></div>
+</div>
+<div class="runs">
+<label>A　左の i<input id="a" type="text" inputmode="numeric" maxlength="23" value="123456789012" autocomplete="off" spellcheck="false"></label>
+<label>B　中央の k<input id="b" type="text" inputmode="numeric" maxlength="23" value="555555555557" autocomplete="off" spellcheck="false"></label>
+<label>C　右の j<input id="c" type="text" inputmode="numeric" maxlength="23" value="320987655432" autocomplete="off" spellcheck="false"></label>
+</div>
+<p id="warn" role="alert" hidden></p>
+<div class="small" style="margin-top:10px">上付きの文字は反復数。15桁以内の非負整数を入力すると再計算します。0 の区間は空です。</div>
+</div>
+<div id="summary" class="dark" aria-live="polite">
+<div class="split">
+<div><div class="eyebrow">入力の長さ</div><span class="number" id="length"></span> 文字</div>
+<div class="metrics"><span>初検出深度　<strong id="depth"></strong></span><span>探索の集計　<strong id="count"></strong> 回</span></div>
+</div>
+<div class="ruler" aria-hidden="true"><div class="ticks"></div><div class="pin" id="left"><b>1</b></div><div class="pin right" id="right"><b>2</b></div></div>
+<div class="coords">
+<div><div class="line"><span class="tag">1</span><span class="small">左の隙間</span></div><div id="g1" class="number"></div></div>
+<div class="right"><div class="line"><span class="tag right">2</span><span class="small">右の隙間</span></div><div id="g2" class="number"></div></div>
+</div>
+<p class="small">番号は左から数えた文字の直後。目盛りは全長に対する概略位置です。集計回数は探索で経路の一致数をまとめた回数で、四則演算や実測の回数とは異なります。</p>
+</div>
+</div>
+<div id="content">
+<section>
+<div class="eyebrow">01　/　応答を読む</div>
+<h2>一か所、二か所。どの向きで見えるか。</h2>
+<div class="row" aria-label="比較する標本"><button id="on" aria-pressed="true">見つけた二か所</button><button id="off" aria-pressed="false">同時に開くと消える例</button></div>
+<div class="panel pad">
+<div class="grid">
+<div>
+<div id="matrixCaption" class="small"></div>
+<table aria-label="左の探針を行、右の探針を列とする符号付き応答。セルを選べます。" id="table">
+<thead><tr><th scope="col">左＼右</th><th scope="col">なし</th><th scope="col">i</th><th scope="col">j</th><th scope="col">k</th></tr></thead>
+<tbody id="matrix"></tbody>
+</table>
+<div class="small">「なし」はその隙間を閉じる操作。各マスを押すと詳細が切り替わります。</div>
+</div>
+<div aria-live="polite">
+<div class="eyebrow" id="chosen"></div>
+<div id="result"></div>
+<div class="badge">この配置の二乗和　<b class="values" id="energy"></b></div>
+<div id="evaluation"></div>
+</div>
+</div>
+<div class="bar" id="example"></div>
+</div>
+</section>
+<section>
+<div class="eyebrow">02　/　探索をたどる</div>
+<h2>どの区間を、どこまで飛ばしたか。</h2>
+<p>最初の例の探索記録。初めに全体の深さを調べる。次に、左端からどこまでを許すと二か所で差が出るかを二分探索する。右の一か所が決まったら、そこを残して左の一か所を探す。</p>
+<div class="panel pad">
+<div class="split"><label for="slider" id="step" class="values"></label><div class="row"><button id="prev" aria-label="一つ前の集計">← 前</button><button id="next" aria-label="一つ後の集計">次 →</button><button id="switch">左の探索へ</button></div></div>
+<input id="slider" type="range" min="1" max="81" value="1" step="1">
+<div id="zone" class="log"></div>
+<div id="decision" aria-live="polite" class="bar"></div>
+<p class="timeline small" id="explain"></p>
+<details>
+<summary>この例で使う一致数と初検出深度</summary>
+<p>四つの語に分け、各語を左からたどる。途中までの四元数積から符号を外した 1、i、j、k を経路の色とする。二語 w, v が許された隙間のうち何か所で同じ色になるかを a<sub>wv</sub> と書く。係数を掛けた無挿入の積の内積を b<sub>wv</sub> とする。</p>
+<p class="formula">M<sub>d</sub> = ∑<sub>w,v</sub> b<sub>wv</sub> × <span class="nowrap">C(a<sub>wv</sub>, d)</span></p>
+<p>C は二項係数。許可範囲のどこかで深さ d 以下の応答が出るとき、ちょうど M<sub>d</sub> が正になる。ただし d は許された隙間数以下とする。二分中に隙間数が二つ未満なら M₂ は 0 で、初検出深度 2 のこの例に必要な組を含めない。</p>
+<p>この標本は二つの (ii − jj) を含む。どちらか一つでも内部に探針が入らなければ、i² − j² = 0 がそのまま掛かる。両方に i を入れれば非零。これが探索後の答え合わせになる。探索器には語を構成する反復列と係数だけを渡す。</p>
+<p class="small">探索では四つの語の全16順序対を使う。反復区間内での色の一致は偶奇で数える。位置と一致数、二項係数は BigInt で扱い、上の目盛りだけを丸める。二乗和は、見つけた後の小さな表で、同じ配置の全基底探針の応答を二乗して足したもの。</p>
+</details>
+</div>
+</section>
+</div>
+<footer><p>アキ × ResiLab 琥珀　／　研究稿・未査読</p><p>このページはブラウザ内で計算し、通信しません。対象は反復数が与えられた四語の和と、小さな消失の対照です。未読の任意の生データに同じ性能は保証しません。</p>
+<nav><a href="README.md">実験と検算の案内</a><a href="THEORY.md">一般の式とその条件</a></nav></footer>
+</main>
+<script>
+"use strict";
+
+// Each run is [axis, count]. Arithmetic on positions never goes through Number.
+function terms(a,b,c){
+ const rows=[];
+ for(const i of [1,2])for(const j of [1,2])
+   rows.push({sign:i===j?1:-1,runs:[[1,a],[i,2n],[3,b],[j,2n],[2,c]]});
+ return rows;
+}
+const raw=(word,sign=1)=>({sign,runs:[...word].map(x=>[" ijk".indexOf(x),1n])});
+const offWords=["iiikj","iijik","iikji","ikjii","jikii","kjiii"].map((w,i)=>raw(w,i<3?1:-1));
+const qmul=[
+ [1,2,3,4],[2,-1,4,-3],[3,-4,-1,2],[4,3,-2,-1]
+];
+// ±1, ±2, ±3, ±4 encode the signed units ±1, ±i, ±j, ±k.
+const left=(x,q)=>qmul[x][Math.abs(q)-1]*Math.sign(q);
+function power(x,r,q){
+ for(let t=r%4n;t>0n;--t)q=left(x,q);
+ return q;
+}
+function single(term,gaps=[],axes=[]){
+ let q=term.sign,start=0n,j=0;
+ for(const [x,r] of term.runs){
+   const end=start+r;
+   while(j<gaps.length&&gaps[j]<=end){
+     q=left(axes[j],power(x,gaps[j]-start,q));
+     start=gaps[j++];
+   }
+   q=power(x,end-start,q);start=end;
+ }
+ return q;
+}
+function response(words,gaps,axes){
+ const result=[0n,0n,0n,0n];
+ for(const word of words){
+   const q=single(word,gaps,axes);
+   result[Math.abs(q)-1]+=BigInt(Math.sign(q));
+ }
+ return result;
+}
+function agreement(w,v,m){
+ // Run boundaries are aligned across this four-word input.
+ let color=0,n=0n;
+ for(let j=0;j<w.length&&m>0n;++j){
+   const [x,r]=w[j],[y,r2]=v[j];
+   if(r!==r2)throw Error("run boundaries");
+   const step=x^y,z=m<r?m:r;
+   if(color===0)n+=z/2n;
+   if(color===step)n+=(z+1n)/2n;
+   if(z%2n)color^=step;
+   m-=z;
+ }
+ return n;
+}
+function search(words){
+ const n=words[0].runs.reduce((s,r)=>s+r[1],0n);
+ const q=words.map(x=>single(x));
+ const pairs=[];
+ for(const [i,w] of words.entries())for(const [j,v] of words.entries()){
+   const weight=Math.abs(q[i])===Math.abs(q[j])?BigInt(Math.sign(q[i]*q[j])):0n;
+   pairs.push([w.runs,v.runs,weight]);
+ }
+ function moments(m,keep){
+   const hist=new Map();
+   for(const [w,v,b] of pairs){
+     let a=agreement(w,v,m);
+     for(const t of keep)a+=agreement(w,v,t)-agreement(w,v,t-1n);
+     hist.set(a,(hist.get(a)||0n)+b);
+   }
+   let m0=0n,m1=0n,m2=0n;
+   for(const [a,b] of hist){
+     m0+=b;m1+=a*b;m2+=a*(a-1n)/2n*b;
+   }
+   return [m0,m1,m2];
+ }
+ let end=n-1n;
+ const values=moments(end,[]);
+ const depth=values.findIndex(v=>v>0n);
+ if(depth!==2)throw Error("unexpected depth");
+ const log=[{m:end,values,keep:[]}];
+ let keep=[];
+ for(let step=0;step<depth;++step){
+   let low=0n,high=end;
+   while(high-low>1n){
+     const m=(low+high)/2n,values=moments(m,keep);
+     log.push({low,high,m,keep,values});
+     if(values[depth]>0n)high=m;else low=m;
+   }
+   keep=[high,...keep];end=high-1n;
+ }
+ return {n,depth,gaps:keep,log};
+}
+const get=id=>document.getElementById(id);
+const fmt=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");
+const labels=["なし","i","j","k"];
+function signed(v){
+ return v.map((x,k)=>x===0n?"":(x<0n?"−":"+")+(x<0n?-x:x)+(k?labels[k]:"")).join("")||"0";
+}
+function grid(words,gaps){
+ const rows=[],sums=[0n,0n,0n,0n];
+ for(let l=0;l<4;l++)for(let r=0;r<4;r++){
+    const which=[l,r],axes=which.filter(Boolean),I=gaps.filter((_,j)=>which[j]);
+    const result=response(words,I,axes),code=Number(l>0)+2*Number(r>0);
+    sums[code]+=result.reduce((s,x)=>s+x*x,0n);
+    rows.push({l,r,code,result});
+ }
+ return {rows,sums};
+}
+let view,source,contrast=false,current;
+const buttons=[];
+function build(){
+ const parent=get("matrix");
+ for(let l=0;l<4;l++){
+   const tr=document.createElement("tr"),th=document.createElement("th");
+   th.scope="row";th.textContent=labels[l];tr.appendChild(th);
+   for(let r=0;r<4;r++){
+     const td=document.createElement("td"),b=document.createElement("button");
+     b.onclick=()=>select(4*l+r);
+     buttons.push(b);td.appendChild(b);tr.appendChild(td);
+   }
+   parent.appendChild(tr);
+ }
+}
+function select(index){
+ buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));
+ const {l,r,code,result}=current.rows[index],e=current.sums[code];
+ get("chosen").textContent="左 "+labels[l]+"　/　右 "+labels[r]+"　の応答";
+ get("result").textContent=signed(result);
+ get("energy").textContent="E = "+fmt(e);
+ const status=result.some(Boolean)?"選んだ探針で差が現れた。":e?"この向きでは差が消える。同じ配置で、向きだけを変えると差が出る。":code===0?"何も挿さない積では差が消える。":"この配置では全ての探針で差が消える。";
+ get("evaluation").textContent=status+"　"+["無挿入の値を二乗した。","左だけの3通りを集計した。","右だけの3通りを集計した。","両方を開く9通りを集計した。"][code];
+}
+function display(off){
+ contrast=off;
+ get("off").setAttribute("aria-pressed",String(off));
+ get("on").setAttribute("aria-pressed",String(!off));
+ const gaps=off?[2n,3n]:view.gaps;
+ current=grid(off?offWords:source,gaps);
+ get("matrixCaption").textContent="隙間 "+fmt(gaps[0])+" と "+fmt(gaps[1]);
+ current.rows.forEach((x,i)=>{
+   const b=buttons[i],s=signed(x.result);
+   b.textContent=s;b.className=s==="0"?"":"hit";
+   b.setAttribute("aria-label","左 "+labels[x.l]+"、右 "+labels[x.r]+"、応答 "+s);
+ });
+ get("example").textContent=off?"比較用の六語 iiikj + iijik + iikji − ikjii − jikii − kjiii。隙間2だけ、または3だけなら差が出る。両方に挿すと全ての向きで消える。この比較は上の探索とは別の固定標本。":"一方だけを開いても全てゼロ。二つを同時に開いたとき、9通りのうち4通りで初めて差が出る。片方を k にすると再びゼロになる。";
+ select(5);
+}
+function stepTo(t){
+ const log=view.log;
+ const i=Math.max(1,Math.min(log.length,t));
+ get("slider").value=String(i);
+ get("prev").disabled=i===1;get("next").disabled=i===log.length;
+ const rec=log[i-1],d=rec.values;
+ get("step").textContent="集計 "+i+" / "+log.length+"　"+(i===1?"全体":rec.keep.length?"左を探す":"右を探す");
+ const range=t=>"1 〜 "+fmt(t);
+ get("zone").textContent="許す隙間　"+range(rec.m)+(rec.keep.length?" と "+fmt(rec.keep[0]):"");
+ get("decision").textContent="M₀ = "+fmt(d[0])+"　M₁ = "+fmt(d[1])+"　M₂ = "+fmt(d[2]);
+ if(i===1){
+   get("explain").textContent="無挿入と一か所では全てゼロ。M₂ が正なので、どこか二か所で差が出る。ここからは二か所の位置を絞り込む。";
+   return;
+ }
+ const pos=d[2]>0n,lo=pos?rec.low+1n:rec.m+1n,hi=pos?rec.m:rec.high;
+ get("explain").textContent=(pos?"許した隙間だけで二か所を選べる。":"許した隙間だけでは足りない。")+(lo===hi?"隙間 "+fmt(hi)+" に確定。":"残る候補は "+fmt(lo)+" 〜 "+fmt(hi)+"。");
+}
+function readInput(){
+ const nums=[];
+ let ok=true;
+ for(const id of ["a","b","c"]){
+    const node=get(id),s=node.value.normalize("NFKC").trim();
+    const x=s.replace(/,/g,"");
+    const valid=/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(s)&&x.length<=15;
+    node.setAttribute("aria-invalid",String(!valid));
+    if(!valid)ok=false;else nums.push(BigInt(x));
+ }
+ get("warn").hidden=ok;get("warn").textContent=ok?"":"A、B、C には 15 桁以内の非負整数を入力してください。";
+ get("summary").hidden=get("content").hidden=!ok;
+ if(!ok)return;
+ source=terms(...nums);view=search(source);
+ get("length").textContent=fmt(view.n);
+ get("depth").textContent=String(view.depth);
+ get("count").textContent=String(view.log.length);
+ view.gaps.forEach((x,j)=>{
+    get("g"+(j+1)).textContent=fmt(x);
+    get(j?"right":"left").style.left=String(Number(x*10000n/view.n)/100)+"%";
+ });
+ get("slider").max=String(view.log.length);
+ const split=view.log.findIndex(r=>r.keep.length);
+ get("switch").disabled=split<0;
+ get("switch").onclick=()=>stepTo(split+1);
+ display(false);stepTo(1);
+}
+function setup(v){
+ ["a","b","c"].forEach((id,i)=>get(id).value=v[i]);
+ readInput();
+}
+const initial=["a","b","c"].map(id=>get(id).value);
+for(const id of ["a","b","c"])get(id).oninput=readInput;
+get("tiny").onclick=()=>setup(["0","1","0"]);
+get("big").onclick=()=>setup(initial);
+get("on").onclick=()=>display(false);get("off").onclick=()=>display(true);
+get("slider").oninput=()=>stepTo(Number(get("slider").value));
+get("prev").onclick=()=>stepTo(Number(get("slider").value)-1);
+get("next").onclick=()=>stepTo(Number(get("slider").value)+1);
+build();readInput();
+</script>
+</body>
+</html>

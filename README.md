@@ -52,6 +52,17 @@ Independent review and reproduction are welcome. The frozen Core is unchanged.
 
 [アキちゃん琥珀ラダー · 日本語の案内と検算](research/aki-ladder/) · [Proof in Japanese (PDF)](research/aki-ladder/Aki-Ladder.pdf) · [Theorem and proof in English](research/aki-ladder/THEOREM.md) · [Second proof](research/aki-ladder/DUAL.md)
 
+### Ladder Direct · Can we read one probe without listing earlier placements?
+
+For a repeated tensor block, a short fraction can select a placement among
+$2^{10^{12}}$ minimum placements. The [digit formula](research/aki-ladder/direct/DIGIT.md)
+locates one probe without expanding that rank. The input still determines
+which gaps work and what signs they return. A [follow-up](research/aki-ladder/direct/FOLLOWUP.md)
+gives a storage lower bound for an exact index that cannot reread the input.
+This research draft is separate from the archived Ladder v1.0.0.
+
+[直接アクセスの実験と証明](research/aki-ladder/direct/) · [一次監査と追補](research/aki-ladder/direct/FOLLOWUP.md) · [Reproduce the checks](research/aki-ladder/direct/audit.py)
+
 ## HARIGANE 13–14 · Which gaps can a reader tell apart?
 
 [13　同じ返事の、その先](research/harigane-2026-12-26/13/) · [14　読み手を先に置かない](research/harigane-2026-12-26/14/) · [二枚定理とその限界](research/harigane-2026-12-26/14/TWO.md)
