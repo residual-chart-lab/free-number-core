@@ -2,7 +2,7 @@
 
 Aki (human) and ResiLab-Kohaku (AI) · 29 December 2026 · Research synthesis, not peer reviewed
 
-**HARIGANE 15–16** · [15 · How a question fixes distinctions](../15/) · [16 · Axis and sign](../16/) · [Next question · Tracing direction (JA)](../SILVER.md)
+**HARIGANE 15–17** · [Silver · First edition](../17/EN.md) · [15 · How a question fixes distinctions](../15/) · [16 · Axis and sign](../16/) · [17 · Tracing a direction](../17/) · [銀 第一版](../SILVER.md)
 
 [日本語](README.md) · [Original study](../README.md) · [Six-site proof](SIX.md) · [Reproduction guide](CHECKS.md)
 

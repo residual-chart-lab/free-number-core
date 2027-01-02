@@ -63,9 +63,15 @@ This research draft is separate from the archived Ladder v1.0.0.
 
 [直接アクセスの実験と証明](research/aki-ladder/direct/) · [一次監査と追補](research/aki-ladder/direct/FOLLOWUP.md) · [Reproduce the checks](research/aki-ladder/direct/audit.py)
 
-## HARIGANE 15–16 · Who determines the direction?
+## 銀 第一版 · Silver · HARIGANE 15–17
 
-[15 · How a question fixes distinctions](research/harigane-2026-12-26/15/) · [16 · Axis and sign](research/harigane-2026-12-26/16/) · [Next question · Tracing direction (JA)](research/harigane-2026-12-26/SILVER.md)
+[方位の出所を読む](research/harigane-2026-12-26/SILVER.md) · [English](research/harigane-2026-12-26/17/EN.md) · [Proofs and experiments](research/harigane-2026-12-26/17/) · [Reproduction and checks](research/harigane-2026-12-26/17/CHECKS.md)
+
+A host and an incoming signal cancel exactly. Two histories agree in all 20 state coordinates and under every common continuation.
+Changing one designated channel while holding the host contribution fixed recovers the hidden direction.
+For a single pair, distinct sums over intervals of equal width locate its two endpoints.
+
+[15 · How a question fixes distinctions](research/harigane-2026-12-26/15/) · [16 · Axis and sign](research/harigane-2026-12-26/16/) · [17 · Tracing a direction](research/harigane-2026-12-26/17/)
 
 ## HARIGANE 13–14 · Which gaps can a reader tell apart?
 

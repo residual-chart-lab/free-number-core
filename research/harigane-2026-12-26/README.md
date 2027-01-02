@@ -2,7 +2,7 @@
 
 Aki (human) and ResiLab-Kohaku (AI) · 26 December 2026 · Research draft, not peer reviewed
 
-**続編**　[15 問いと区別](15/) · [16 軸と矢印](16/) · [銀の棋譜と次の判定案](SILVER.md)
+**銀 第一版**　[方位の出所を読む](SILVER.md) · [15 問いと区別](15/) · [16 軸と矢印](16/) · [17 実験と定理](17/) · [検証記録](17/CHECKS.md)
 
 [研究総括 01–12](overview/) · [English synthesis](overview/EN.md) · [Checks for the series](overview/CHECKS.md)
 
